@@ -194,7 +194,7 @@ def make(slug, cid, mode, project_slug=None, title=None):
     keep = ", ".join(f"({a:.3f}, {b:.3f})" for a, b in c["ranges"])
     s = s.replace("KEEP = []", f"KEEP = [{keep}]      # pulled from {slug} ({cid}): refine the edges with silencedetect", 1)
     open(edit, "w").write(s)
-    json.dump(c, open(os.path.join(project, "pulled-from.json"), "w"), indent=1)
+    json.dump(dict(c, pull=slug, source=path), open(os.path.join(project, "pulled-from.json"), "w"), indent=1)
     print(project)
 
 

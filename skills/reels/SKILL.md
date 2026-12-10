@@ -188,6 +188,19 @@ No subagents: build the cards yourself one at a time from the same brief.
 - In the same message: what you need from them (each item, its beat, exactly what to send) or "nothing needed
   from you", plus anything a generator made and what it cost. Then STOP. Nothing renders until they say go.
 
+## 6b. Cut editor (after the storyboard, before the render)
+With the storyboard, offer the cut editor in the same message: "Want to fine-tune the cut yourself? Open the cut
+editor." It plays the cut framed 9:16, shows every word with the cut ones struck through, and lets them cut or
+restore words, nudge any clip, move one earlier or later, remove one, undo, leave notes and save.
+- `PY KIT/pipeline/cutedit.py serve <project>` in the background (the first run makes a light preview copy and
+  reads every word of the footage; say it takes a minute), then send `http://127.0.0.1:8766`.
+- It prints `CUT SAVED` when they save (KEEP in edit.py is rewritten; the previous cut is in
+  `work/cutedit/keep-history.json`) and `NOTE (...)` for each note (also in `work/cutedit/notes.json`).
+- After a save: `cut.py --plan`, `cut.py`, `words.py`, then move every timed entry in edit.py to the new cut with
+  `PY KIT/pipeline/cutedit.py map <project> <times...>` (anything that prints `cut` is gone: drop it or re-place it
+  on the nearest line that says the same thing), rebuild, and show the storyboard again as the next version.
+- Nothing renders until they say go, after the last change.
+
 ## 7. Notes
 - Artifact comments: read them with ArtifactComments; each thread is pinned to a beat (`p01`, `p02`...). Local:
   `<project>/storyboard/notes.json`, a list of `{beat, text, at}`; beat `all` with text `go` means render.

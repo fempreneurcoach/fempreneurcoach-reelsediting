@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · Cut editor</title>
+<style>
+/* Neutral defaults; the creator's pack (written in below by cutedit.py) overrides them. */
+:root{--paper:#f6f3ee;--sheet:#fff;--ink:#1d1b19;--muted:#77706a;--hair:#e4ded5;--accent:#c2416b;--focus:#c2416b;
+  --font-display:Georgia,serif;--display-style:normal;--display-weight:700;--font-text:system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#171513;--sheet:#211e1b;--ink:#f3ede5;--muted:#a89f94;--hair:#38322c;--accent:#ec6f97;--focus:#ec6f97;color-scheme:dark}}
+/*__THEME__*/
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--font-text)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--hair);background:var(--sheet);border-radius:8px;padding:5px 10px}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default;border-color:var(--hair)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650;padding:9px 18px;border-radius:10px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid var(--hair);position:sticky;top:0;background:var(--paper);z-index:5;flex-wrap:wrap}
+h1{margin:0;font-family:var(--font-display);font-style:var(--display-style);font-weight:var(--display-weight);font-size:24px;letter-spacing:-.01em}
+.eyebrow{font:500 11px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.spacer{flex:1}
+#status{font-size:13px;color:var(--muted)}
+#status.dirty{color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:24px;padding:20px 24px 60px;max-width:1440px;margin:0 auto}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.left{position:sticky;top:84px;align-self:start;display:grid;gap:12px}
+.view{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:#000}
+.view video{position:absolute;max-width:none;object-fit:fill}
+.view .end{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-weight:600;background:rgba(0,0,0,.55)}
+.controls{display:flex;align-items:center;gap:8px}
+#play{width:44px;height:44px;border-radius:50%;padding:0;font-size:16px}
+#time{font-size:13px;color:var(--muted)}
+.bar{position:relative;height:34px;display:flex;gap:2px;cursor:pointer;border-radius:6px;overflow:hidden}
+.bar .seg{height:100%;background:color-mix(in srgb,var(--ink) 22%,transparent);min-width:3px}
+.bar .seg.on{background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.bar .head{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);pointer-events:none}
+.help{font-size:13px;color:var(--muted);margin:0}
+.help kbd{font:12px var(--font-mono);border:1px solid var(--hair);border-radius:4px;padding:0 4px}
+.panel{background:var(--sheet);border:1px solid var(--hair);border-radius:14px;padding:16px 18px}
+.panel h2{margin:0 0 4px;font-size:15px}
+.panel p.sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.right{display:grid;gap:20px;min-width:0}
+#words{line-height:2;font-size:16px;user-select:none;max-height:46vh;overflow:auto;padding-right:6px}
+#words span{padding:2px 1px;border-radius:4px;cursor:text}
+#words span.cut{text-decoration:line-through;color:var(--muted);opacity:.55}
+#words span.sel{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+#words span.now{background:var(--accent);color:#fff;opacity:1}
+#words .gap{display:inline-block;width:.35em}
+#words .para{display:block;height:6px}
+.selbar{display:none;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.selbar.on{display:flex}
+.selbar .what{font-size:13px;color:var(--muted)}
+#clips{display:grid;gap:8px}
+.clip{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--hair);border-radius:10px}
+.clip.on{border-color:var(--accent)}
+.clip .n{font:600 13px var(--font-mono);color:var(--muted);text-align:center}
+.clip .txt{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .meta{font-size:12px;color:var(--muted)}
+.clip .tools{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.clip .tools button{padding:3px 8px;font-size:13px}
+.nud{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--hair);border-radius:8px;padding:1px 3px;font-size:12px;color:var(--muted)}
+.nud button{border:0;padding:2px 6px;background:transparent}
+textarea{width:100%;min-height:64px;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--hair);border-radius:10px;padding:10px;resize:vertical}
+.noterow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.noterow label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+#notelist{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="eyebrow">Cut editor</div><h1>__TITLE__</h1></div>
+ <div class="spacer"></div>
+ <span id="status">Loading…</span>
+ <button id="undo" disabled title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+ <button id="revert" disabled>Back to saved</button>
+ <button class="primary" id="save" disabled>Save cut</button>
+</header>
+<main>
+ <section class="left">
+  <div class="view" id="view"><video id="v" src="proxy.mp4" preload="auto" playsinline></video><div class="end" id="end">End of the cut</div></div>
+  <div class="controls">
+   <button id="play" aria-label="Play">▶</button>
+   <span class="mono" id="time">0:00.0 / 0:00.0</span>
+  </div>
+  <div class="bar" id="bar"><div class="head" id="head"></div></div>
+  <p class="help">Plays the cut the way it will run. <kbd>Space</kbd> play/pause · click the bar to jump · the frame is the 9:16 crop.</p>
+ </section>
+ <section class="right">
+  <div class="panel">
+   <h2>Every word you said</h2>
+   <p class="sub">Struck-through words are cut. Click a word to jump there; drag across words (or click one, then shift-click another) to select, then cut or keep them.</p>
+   <div id="words"></div>
+   <div class="selbar" id="selbar">
+    <span class="what" id="selwhat"></span>
+    <button id="cutsel">✂ Cut these words</button>
+    <button id="keepsel">＋ Keep these words</button>
+    <button id="playsel">▶ Play from here</button>
+    <button id="clearsel">Clear</button>
+   </div>
+  </div>
+  <div class="panel">
+   <h2>Clips, in playing order</h2>
+   <p class="sub">Nudge where a clip starts or ends, play it alone, move it earlier or later (open on your best line), or remove it.</p>
+   <div id="clips"></div>
+  </div>
+  <div class="panel">
+   <h2>Notes for Claude</h2>
+   <p class="sub">Anything you'd rather describe than do yourself ("tighten the pause after the first line", "open on the mom line").</p>
+   <textarea id="note" placeholder="Write a note…"></textarea>
+   <div class="noterow">
+    <label><input type="checkbox" id="noteclip"> about the clip that's playing</label>
+    <span class="spacer"></span>
+    <button id="sendnote">Send note</button>
+   </div>
+   <ul id="notelist"></ul>
+  </div>
+ </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60);return m+":"+(t-m*60).toFixed(1).padStart(4,"0")};
+let S=null,keep=[],saved="[]",undo=[],W=[],w0=0,cur=0,playing=false,selA=null,selB=null,stopAt=null;
+const v=$("#v");
+
+async function load(){
+  S=await (await fetch("api/state")).json();
+  keep=S.keep.map(k=>[+k[0],+k[1]]);saved=JSON.stringify(keep);W=S.words;w0=S.w0;
+  drawWords();layout();render();notes(S.notes||[]);
+}
+/* ---- the 9:16 window onto the footage */
+function layout(){
+  const view=$("#view"),vw=view.clientWidth,vh=view.clientHeight,c=S.crop;
+  const w=vw/c.w,h=vh/c.h;
+  Object.assign(v.style,{width:w+"px",height:h+"px",left:(-c.x*w)+"px",top:(-c.y*h)+"px"});
+}
+addEventListener("resize",()=>S&&layout());
+/* ---- cut model */
+const total=()=>keep.reduce((t,[a,b])=>t+(b-a),0);
+function outOf(src){let o=0;for(const [a,b] of keep){if(src>=a-1e-3&&src<=b+1e-3)return o+(src-a);o+=b-a}return null}
+function srcOf(out){let o=0;for(let i=0;i<keep.length;i++){const [a,b]=keep[i];if(out<=o+(b-a)+1e-6)return [i,a+(out-o)];o+=b-a}return [keep.length-1,keep.at(-1)[1]]}
+const kept=w=>{const m=(w[0]+w[1])/2;return keep.some(([a,b])=>m>=a&&m<=b)};
+function bounds(i,j){
+  const lo=i>0?(W[i-1][1]+W[i][0])/2:Math.max(w0,W[i][0]-0.05);
+  const hi=j<W.length-1?(W[j][1]+W[j+1][0])/2:Math.min(S.w1,W[j][1]+0.08);
+  return [lo,hi];
+}
+function change(fn){undo.push(JSON.stringify(keep));fn();normalize();render()}
+function normalize(){
+  keep=keep.filter(([a,b])=>b-a>=0.1);
+  const out=[];
+  for(const k of keep){const p=out.at(-1);if(p&&k[0]-p[1]>=-0.01&&k[0]-p[1]<=0.12)p[1]=Math.max(p[1],k[1]);else out.push([k[0],k[1]])}
+  keep=out;
+}
+function cutRange(lo,hi){
+  change(()=>{const out=[];for(const [a,b] of keep){if(b<=lo||a>=hi){out.push([a,b]);continue}
+    if(lo-a>=0.1)out.push([a,lo]);if(b-hi>=0.1)out.push([hi,b])}keep=out});
+}
+function keepRange(lo,hi){
+  change(()=>{
+    const near=keep.map((k,i)=>i).filter(i=>keep[i][1]>=lo-0.25&&keep[i][0]<=hi+0.25);
+    if(!near.length){let at=0;keep.forEach(([a,b],i)=>{if(b<=lo)at=i+1});keep.splice(at,0,[lo,hi]);return}
+    const f=near[0];keep[f]=[Math.min(lo,keep[f][0]),Math.max(hi,keep[f][1])];   // grow the first nearby clip; clips elsewhere in the order stay as they are
+  });
+}
+/* ---- words */
+function drawWords(){
+  let h="",prev=null;
+  W.forEach((w,i)=>{if(prev!==null&&w[0]-prev>1.2)h+='<span class="para"></span>';
+    const glued=i>0&&!/^\s/.test(w[2]);                     // Whisper pieces of one word ("$10" ",000") sit together
+    h+=`${i&&!glued?'<i class="gap"></i>':""}<span data-i="${i}">${esc(w[2].trim())}</span>`;prev=w[1]});
+  $("#words").innerHTML=h;
+}
+function paintWords(){
+  const spans=$("#words").querySelectorAll("span[data-i]");
+  const [s0,s1]=selA===null?[-1,-1]:[Math.min(selA,selB),Math.max(selA,selB)];
+  spans.forEach(sp=>{const i=+sp.dataset.i;sp.classList.toggle("cut",!kept(W[i]));sp.classList.toggle("sel",i>=s0&&i<=s1)});
+  const sb=$("#selbar");sb.classList.toggle("on",selA!==null);
+  if(selA!==null){const n=s1-s0+1,c=W.slice(s0,s1+1).filter(w=>!kept(w)).length;
+    $("#selwhat").textContent=`${n} word${n>1?"s":""} selected${c?` (${c} cut)`:""}`}
+}
+let dragging=false;
+$("#words").addEventListener("mousedown",e=>{const sp=e.target.closest("span[data-i]");if(!sp)return;const i=+sp.dataset.i;
+  if(e.shiftKey&&selA!==null){selB=i}else{selA=selB=i;dragging=true}paintWords()});
+$("#words").addEventListener("mouseover",e=>{if(!dragging)return;const sp=e.target.closest("span[data-i]");if(sp){selB=+sp.dataset.i;paintWords()}});
+addEventListener("mouseup",e=>{if(!dragging)return;dragging=false;
+  if(selA===selB&&!e.shiftKey){const w=W[selA];const o=outOf((w[0]+w[1])/2);if(o!==null)seekOut(outOf(w[0])??o)}});
+$("#cutsel").onclick=()=>{const [i,j]=[Math.min(selA,selB),Math.max(selA,selB)];cutRange(...bounds(i,j));selA=selB=null;paintWords()};
+$("#keepsel").onclick=()=>{const [i,j]=[Math.min(selA,selB),Math.max(selA,selB)];keepRange(...bounds(i,j));selA=selB=null;paintWords()};
+$("#playsel").onclick=()=>{const i=Math.min(selA,selB);const o=outOf(W[i][0])??outOf((W[i][0]+W[i][1])/2);if(o!==null){seekOut(o);play()}};
+$("#clearsel").onclick=()=>{selA=selB=null;paintWords()};
+/* ---- clips */
+function clipText(a,b){const ws=W.filter(w=>(w[0]+w[1])/2>=a&&(w[0]+w[1])/2<=b).map(w=>w[2].trim());
+  return ws.length>16?ws.slice(0,8).join(" ")+" … "+ws.slice(-5).join(" "):ws.join(" ")||"(no words: a pause or b-roll)"}
+function drawClips(){
+  $("#clips").innerHTML=keep.map(([a,b],i)=>`<div class="clip ${i===cur&&playing?"on":""}" data-c="${i}">
+   <div class="n">${i+1}</div>
+   <div><div class="txt">${esc(clipText(a,b))}</div><div class="meta mono">${(b-a).toFixed(1)}s · source ${fmt(a)}–${fmt(b)}</div></div>
+   <div class="tools">
+    <span class="nud">start <button data-n="s,-0.1" title="Start earlier">−</button><button data-n="s,0.1" title="Start later">+</button></span>
+    <span class="nud">end <button data-n="e,-0.1" title="End earlier">−</button><button data-n="e,0.1" title="End later">+</button></span>
+    <button data-a="play" title="Play this clip">▶</button>
+    <button data-a="up" ${i===0?"disabled":""} title="Play earlier">↑</button>
+    <button data-a="down" ${i===keep.length-1?"disabled":""} title="Play later">↓</button>
+    <button data-a="del" title="Remove this clip">✕</button>
+   </div></div>`).join("");
+}
+$("#clips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.closest(".clip").dataset.c;
+  if(b.dataset.n){const [k,d]=b.dataset.n.split(",");const step=+d*(e.shiftKey?5:1);
+    change(()=>{const c=keep[i];if(k==="s")c[0]=Math.min(c[1]-0.1,Math.max(w0,c[0]+step));else c[1]=Math.max(c[0]+0.1,Math.min(S.w1,c[1]+step))});
+    const o=keep.slice(0,i).reduce((t,[a,b])=>t+(b-a),0);seekOut(k==="s"?o:o+Math.max(0,keep[i][1]-keep[i][0]-1.5));return}
+  const a=b.dataset.a;
+  if(a==="play"){const o=keep.slice(0,i).reduce((t,[x,y])=>t+(y-x),0);seekOut(o);stopAt=i;play()}
+  if(a==="up")change(()=>{[keep[i-1],keep[i]]=[keep[i],keep[i-1]]});
+  if(a==="down")change(()=>{[keep[i+1],keep[i]]=[keep[i],keep[i+1]]});
+  if(a==="del"&&keep.length>1)change(()=>keep.splice(i,1));
+});
+/* ---- player */
+function drawBar(){
+  const T=total()||1;$("#bar").innerHTML=keep.map(([a,b],i)=>`<div class="seg ${i===cur?"on":""}" style="flex:${(b-a)/T}"></div>`).join("")+'<div class="head" id="head"></div>';
+}
+function outNow(){const [a]=keep[cur]||[0];return keep.slice(0,cur).reduce((t,[x,y])=>t+(y-x),0)+Math.max(0,v.currentTime+w0-a)}
+function seekOut(o){const [i,s]=srcOf(Math.min(Math.max(0,o),total()-0.01));cur=i;v.currentTime=s-w0;$("#end").style.display="none";tick()}
+function play(){if(!keep.length)return;const [a,b]=keep[cur];const s=v.currentTime+w0;if(s<a-0.05||s>=b-0.02)v.currentTime=a-w0;
+  playing=true;$("#end").style.display="none";v.play();$("#play").textContent="❚❚";loop()}
+function pause(){playing=false;stopAt=null;v.pause();$("#play").textContent="▶";drawClips()}
+function loop(){if(!playing)return;const [,b]=keep[cur];
+  if(v.currentTime+w0>=b-0.01){
+    if(stopAt===cur||cur>=keep.length-1){pause();if(cur>=keep.length-1&&stopAt===null)$("#end").style.display="flex";stopAt=null}
+    else{cur++;v.currentTime=keep[cur][0]-w0;drawBar();drawClips()}}
+  tick();requestAnimationFrame(loop)}
+function tick(){
+  const o=outNow(),T=total();$("#time").textContent=`${fmt(o)} / ${fmt(T)}`;
+  const h=$("#head");if(h)h.style.left=(T?o/T*100:0)+"%";
+  const s=v.currentTime+w0,sp=$("#words").querySelector("span.now");if(sp)sp.classList.remove("now");
+  const i=W.findIndex(w=>s>=w[0]&&s<=w[1]);if(i>=0&&playing){const el=$("#words").querySelector(`span[data-i="${i}"]`);if(el){el.classList.add("now");
+    const box=$("#words"),r=el.offsetTop-box.offsetTop;if(r<box.scrollTop||r>box.scrollTop+box.clientHeight-40)box.scrollTop=r-80}}
+}
+$("#play").onclick=()=>playing?pause():(stopAt=null,play());
+$("#bar").addEventListener("click",e=>{const r=$("#bar").getBoundingClientRect();seekOut((e.clientX-r.left)/r.width*total());drawBar()});
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
+  if(e.code==="Space"){e.preventDefault();playing?pause():play()}
+  if((e.metaKey||e.ctrlKey)&&e.key==="z"){e.preventDefault();doUndo()}});
+/* ---- save, undo, notes */
+function doUndo(){if(!undo.length)return;keep=JSON.parse(undo.pop());render()}
+$("#undo").onclick=doUndo;
+$("#revert").onclick=()=>{undo.push(JSON.stringify(keep));keep=JSON.parse(saved);render()};
+$("#save").onclick=async()=>{const r=await fetch("api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({keep})});
+  const j=await r.json();if(j.ok){saved=JSON.stringify(keep);render();$("#status").textContent=`Saved · ${fmt(j.length)} · Claude will re-time everything to this cut`}else alert(j.error)};
+function notes(list){$("#notelist").innerHTML=list.map(n=>`<li>${n.clip?`clip ${esc(n.clip)}: `:""}${esc(n.text)}</li>`).join("")}
+$("#sendnote").onclick=async()=>{const text=$("#note").value.trim();if(!text)return;const clip=$("#noteclip").checked?String(cur+1):null;
+  await fetch("api/notes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,clip,time:outNow()})});
+  $("#note").value="";notes((await (await fetch("api/state")).json()).notes)};
+function render(){
+  if(cur>=keep.length)cur=Math.max(0,keep.length-1);
+  const dirty=JSON.stringify(keep)!==saved;
+  $("#status").textContent=dirty?`Unsaved changes · ${fmt(total())}`:`Saved · ${fmt(total())}`;
+  $("#status").classList.toggle("dirty",dirty);
+  $("#save").disabled=!dirty;$("#revert").disabled=!dirty;$("#undo").disabled=!undo.length;
+  paintWords();drawClips();drawBar();tick();
+}
+v.addEventListener("loadedmetadata",()=>{if(keep.length)v.currentTime=keep[0][0]-w0;layout()});
+load();
+</script>
+</body>
+</html>

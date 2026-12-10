@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fempreneur Reels · Effects</title>
+<title>{{WHO}} · Effects</title>
 <style>
 :root{
-  --bg:#f6f3ee;--surface:#fff;--ink:#1d1b19;--muted:#6f6860;--line:#e6e0d7;--accent:#c2416b;--accent-ink:#fff;
-  --stage:#1d1b19;--chip:#efe9e1;--shadow:0 1px 2px rgba(29,27,25,.06),0 8px 24px rgba(29,27,25,.07);
+  --paper:#f6f3ee;--sheet:#fff;--ink:#1d1b19;--muted:#6f6860;--hair:#e6e0d7;--accent:#c2416b;
+  --font-display:Georgia,serif;--display-style:normal;--display-weight:700;
+  --font-text:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#171513;--surface:#211e1b;--ink:#f3ede5;--muted:#a89f94;--line:#35302b;--accent:#ec6f97;--accent-ink:#1b1214;
-  --stage:#0e0d0c;--chip:#2b2723;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
-}}
+@media (prefers-color-scheme:dark){:root{--paper:#171513;--sheet:#211e1b;--ink:#f3ede5;--muted:#a89f94;--hair:#35302b;--accent:#ec6f97;color-scheme:dark}}
+/* the creator's own style (colours and fonts from their pack), written in by effects/build.py */
+/*__THEME__*/
+:root{--bg:var(--paper);--surface:var(--sheet);--line:var(--hair);--accent-ink:#fff;--stage:#1d1b19;
+  --chip:color-mix(in srgb,var(--ink) 7%,var(--sheet));--shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.07)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-text)}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 28px}
 .top{display:flex;align-items:center;gap:20px;padding:18px 0 12px;flex-wrap:wrap}
-h1{font-size:22px;letter-spacing:-.3px;margin:0;white-space:nowrap}
+h1{font-family:var(--font-display);font-style:var(--display-style);font-weight:var(--display-weight);font-size:24px;letter-spacing:-.3px;margin:0;white-space:nowrap}
 h1 span{color:var(--muted);font-weight:500}
 .search{flex:1;min-width:220px;max-width:460px;position:relative}
 .search input{width:100%;padding:10px 14px 10px 36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;outline:none}
@@ -54,14 +56,14 @@ main{padding:22px 0 160px}
 .tag{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .when{font-size:12.5px;color:var(--ink);opacity:.8}
 .when:before{content:"Use when: ";font-weight:600}
-.name{margin-top:auto;align-self:flex-start;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:3px 8px;border-radius:6px}
+.name{margin-top:auto;align-self:flex-start;font:12px var(--font-mono);background:var(--chip);padding:3px 8px;border-radius:6px}
 .tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);transform:translateY(100%);transition:transform .2s}
 .tray.on{transform:none}
 .tray .wrap{display:flex;gap:16px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 .picked{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:240px}
-.pk{font:12px ui-monospace,Menlo,monospace;background:var(--chip);border-radius:6px;padding:4px 4px 4px 9px;display:inline-flex;gap:6px;align-items:center}
+.pk{font:12px var(--font-mono);background:var(--chip);border-radius:6px;padding:4px 4px 4px 9px;display:inline-flex;gap:6px;align-items:center}
 .pk button{border:0;background:transparent;opacity:.6;padding:0 4px;font-size:14px}
-.line{font:13px ui-monospace,Menlo,monospace;color:var(--muted);flex-basis:100%;order:3;word-break:break-word}
+.line{font:13px var(--font-mono);color:var(--muted);flex-basis:100%;order:3;word-break:break-word}
 .copy{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:10px 18px;font-weight:650}
 .clear{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
@@ -72,7 +74,7 @@ footer{color:var(--muted);font-size:12px;padding:30px 0}
 <header>
  <div class="wrap">
   <div class="top">
-   <h1>Effects <span>· Fempreneur Reels</span></h1>
+   <h1>Effects <span>· {{WHO}}</span></h1>
    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: receipt, chat, counter, transition…" autocomplete="off"></label>
    <span class="count" id="count"></span>

@@ -18,6 +18,9 @@ nothing renders until you say go.
 | `/fempreneur-reels:style` | Builds your style from your brand and 2 or 3 videos you like, or changes it later |
 | `/fempreneur-reels:reels` | Edits a video. Asks the format, or name it: `/fempreneur-reels:reels lofi take.mov` |
 
+Every video goes: your style, then a storyboard you comment on, then the cut editor where you preview and
+change the cut yourself, then the render. Nothing renders until you say go.
+
 ## Formats
 
 - **Hi-fi**: produced. Two framings of one take, full-screen data cards, type behind your head.
@@ -25,9 +28,14 @@ nothing renders until you say go.
 - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
 - **Pull Reels**: hand it a long video (a Live, podcast or webinar) and get the best moments back as reels.
 
+## Your style on every page
+
+The style you build first with `/fempreneur-reels:style` (your colours, fonts and style guide) is what every
+page wears: the storyboard, the cut editor and the effects picker, as well as the videos themselves.
+
 ## Effects picker
 
-Say "what effects are there?" (or `/fempreneur-reels:reels effects`) and a page opens with every effect: the
+Say "what effects are there?" (or `/fempreneur-reels:reels effects`) and a page opens, in your own style, with every effect: the
 hand-built effects, the data cards and the HyperFrames catalog, with previews. Tap the ones you want, press
 **Copy request**, and paste it back with your clip.
 

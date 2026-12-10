@@ -98,7 +98,7 @@ Every showcase effect has a name: its folder in `KIT/fx/LIBRARY.md` (`receipt-pr
   can't match: say so and offer the two closest.
 - Named in a hi-fi or lo-fi request: effects are built for showcase; ask once whether to make it a showcase video.
 - **"What effects are there?"** (or `/fempreneur-reels:reels effects`): open the effects picker. Run
-  `python3 KIT/effects/build.py` (it rebuilds `KIT/effects/index.html` with the creator's own saved effects added),
+  `python3 KIT/effects/build.py` (it writes `HOME/effects/index.html` in the creator's own style, their saved effects added),
   then open that file in their browser (`open` on a Mac, `start ""` on Windows, `xdg-open` on Linux) and tell them
   in one line: tap the effects they want, press "Copy request", paste it back here with their clip. The page shows
   the kit's effects (`fx/`), the data cards (`cards/`) and the HyperFrames catalog. No project, no video. In a chat

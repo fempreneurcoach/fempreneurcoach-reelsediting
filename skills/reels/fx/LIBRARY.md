@@ -10,7 +10,7 @@ them are `modes/SHOWCASE.md`.
 real person), the neutral pack, sample words. Placeholders in the effects (icons, headshots, screenshots, clips)
 are labelled as placeholders; the creator's real material replaces them.
 
-See them all with previews in the effects picker: `effects/index.html` (rebuild with `python3 effects/build.py`).
+See them all with previews in the effects picker: `python3 effects/build.py` writes it to `~/fempreneur-reels/effects/index.html`.
 
 | folder | layer | what it does | reach for it when the line says | supply |
 |---|---|---|---|---|

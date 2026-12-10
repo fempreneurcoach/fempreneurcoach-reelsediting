@@ -8,7 +8,10 @@ Three shelves:
 The creator taps effects to pick them; the page builds a line to paste into /fempreneur-reels:reels.
 The creator's own saved effects (HOME/fx/LIBRARY.md) are added when present, so their library shows too.
 
-Run: python3 effects/build.py [out.html]   (default: effects/index.html next to this file)
+The page wears the creator's own style (their pack's colours and fonts, HOME/style/), like the storyboard and the
+cut editor. It is written into HOME (the kit folder is replaced on every update and is never written to).
+
+Run: python3 effects/build.py [out.html]   (default: HOME/effects/index.html)
 Open the result in a browser: it needs no server.
 """
 import html
@@ -38,7 +41,9 @@ def plain(md):
 
 
 def rel(path, out_dir):
-    return os.path.relpath(path, out_dir).replace(os.sep, "/")
+    """a link the page can load from anywhere: a file:// address (works across drives on Windows)"""
+    import pathlib
+    return pathlib.Path(path).resolve().as_uri()
 
 
 def kit_fx(lib, root, out_dir, shelf):
@@ -82,8 +87,9 @@ def hyperframes():
 
 
 def main():
-    out = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, "index.html")
+    out = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HOME, "effects", "index.html")
     out_dir = os.path.dirname(out)
+    os.makedirs(out_dir, exist_ok=True)
     items = kit_fx(os.path.join(KIT, "fx", "LIBRARY.md"), os.path.join(KIT, "fx"), out_dir, "fx")
     mine = kit_fx(os.path.join(HOME, "fx", "LIBRARY.md"), os.path.join(HOME, "fx"), out_dir, "mine")
     hf, cat = hyperframes()
@@ -91,6 +97,18 @@ def main():
     page = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     page = page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     page = page.replace("{{HF_REV}}", html.escape(cat["revision"][:7]))
+    theme, who = "", "Fempreneur Reels"
+    if os.path.exists(os.path.join(HOME, "style", "style.json")):
+        try:
+            sys.path.insert(0, os.path.join(KIT, "pipeline"))
+            import storyboard as SB
+            import style as ST
+            S = ST.load(os.path.join(HOME, "style", "style.json"))
+            theme = SB.theme_css(S, out_dir)
+            who = (S.get("creator") or {}).get("name") or who
+        except Exception as e:                                  # the page still works in its own neutral look
+            print(f"(neutral look: {e})")
+    page = page.replace("/*__THEME__*/", theme).replace("{{WHO}}", html.escape(str(who)))
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(page)
     print(f"{out}  ({len(mine)} yours, {len(items)} effects, {len(data) - len(mine) - len(items) - len(hf)} cards, {len(hf)} HyperFrames)")

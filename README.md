@@ -1,0 +1,32 @@
+# Fempreneur Reels
+
+Your footage in, a finished vertical reel out, in your own style. A storyboard you comment on comes first;
+nothing renders until you say go.
+
+## Install (Claude Code)
+
+```
+/plugin marketplace add fempreneurcoach/fempreneurcoach-reelsediting
+/plugin install fempreneur-reels@fempreneur-reels
+```
+
+## Use
+
+| Command | What it does |
+|---|---|
+| `/fempreneur-reels:setup` | Sets everything up on your computer, once (10 to 20 minutes the first time) |
+| `/fempreneur-reels:style` | Builds your style from your brand and 2 or 3 videos you like, or changes it later |
+| `/fempreneur-reels:reels` | Edits a video. Asks the format, or name it: `/fempreneur-reels:reels lofi take.mov` |
+
+## Formats
+
+- **Hi-fi**: produced. Two framings of one take, full-screen data cards, type behind your head.
+- **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head.
+- **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
+
+Everything you make, and your style, lives in `~/fempreneur-reels/`. Updates never touch it.
+
+## Credits
+
+Built on [Reel Kit](https://github.com/justynberk/reel-kit) by Justyn Berkovits (MIT). See
+`THIRD-PARTY-NOTICES.md`.

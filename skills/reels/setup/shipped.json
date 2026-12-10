@@ -1,0 +1,389 @@
+{
+"cards/LIBRARY.md": [
+"37c676ea26373a23b7e98826e6a97fbce105ae10d174c5c8ae844bc2559a2737",
+"7cbfca9ff34967d749580765f4c9a91dfc35a9455f22e7c1b66be275261b34cb"
+],
+"cards/blueprint-stamp/index.html": [
+"338d98d29ed2cff31f7cfc54044f7d74695b31051daf07ee66cac85a513d640e"
+],
+"cards/counter-loupe/index.html": [
+"3dcf1be10dba8dc4a2037db41ec7ae95bc428f06926ce202bb8f2a04df587c7d"
+],
+"cards/dollar-split/dollar.js": [
+"acbd5659c42997d6f35179a8f6728633a9e939c5dde8df402be7625070b0acf3"
+],
+"cards/dollar-split/index-followup.html": [
+"71b2b11601ccc467bb56337b4dbaffba2780fac1db6aa730644ec0b759a70c06"
+],
+"cards/dollar-split/index.html": [
+"ca0eac69db663c6ce247bb5bda7239cb8763ffab340e6db9966ce2d0cc68006a"
+],
+"cards/doubling/index.html": [
+"3fff0dbebf8d7440b0d644556c7a1eec2d1bae917b52d421df5eda043b8368a8"
+],
+"cards/lines-by-group/index.html": [
+"0f36157380b8c9c7c6f538e086712ad7d8af954dc2594bdb527bee5215a7341c"
+],
+"cards/pie/index.html": [
+"83dbf0a7bab3d81fbffc36792914462bac29b9e46e093d37c91c34b4c0c7bd5c"
+],
+"cards/scissors/index.html": [
+"c0ff34aa39f978b53303c6d7a41c65f9dddb78da358102ebb2d7395944c27d80"
+],
+"cards/source-screenshot/index.html": [
+"6fda83ce855c08cb3e803b2b19a76d356755111b5dadad641bacd9ec4d870aa9"
+],
+"cards/task-grid/index.html": [
+"6524e235531859b308500e08522c2e6746f2c5413aa5fdd844e24c66092aaa9a"
+],
+"fx/LIBRARY.md": [
+"435784cc830d0b885b8f9f5631a8b8b7054370e85d6a5ec3f4ffb63a58111770",
+"6ae6d18e52948ed61a45aa6f2dc896cef5a3e40d5544ad40d14d4513489c519c",
+"c557aa675bb5e792d7c85f82789135ca6ed1e527f0241533dd081cf5a7ebac81"
+],
+"fx/camera-transitions/fx.html": [
+"8bc7786f789455e5d7d373cb5880c80a5f9156d1c5c778aadd3faca0c2b14812"
+],
+"fx/camera-transitions/fx.js": [
+"e3b86b8a0cb45307ef6318ec3dcd3d479dd388eb933087be57e4368debd8bd59"
+],
+"fx/comment-cta/fx.html": [
+"3e240dee5c341f96782918315066e1212cfdb1e2ae374b5b9367220b7cd42665"
+],
+"fx/comment-cta/fx.js": [
+"e85b3441930cc6be38ddacd5718048279df49349b44a0aeca0a3363e9c05b438"
+],
+"fx/comment-drop/fx.html": [
+"b61465fd0747365ea263e7a39e4807fbdb549992f850b85b1b6d9bdd6aaf0fe8"
+],
+"fx/comment-drop/fx.js": [
+"1b93a9c2daf0934024e18dcbbcbe0fdbe5defc3b4ebca2d90b93cd46e374edf4"
+],
+"fx/comment-drop/gen.py": [
+"7f6d93bd1a0d26384ffd9ce09ce24b02eb7124e6cbdfcc07964db06826a31cfd"
+],
+"fx/comment-thread/fx.html": [
+"5844064702c9f87979493d09532066d15c10dda01d52d8e591b917af084e15d6"
+],
+"fx/comment-thread/fx.js": [
+"4d9754d524469b1a06cbf6b7d6503acfe0e5549492ae160332adc338d889423e"
+],
+"fx/contact-sheet-hook/fx.html": [
+"a01fb2608a3a3028c9ce6e331b4b6b33ea543f30c118513c68f5523fa088a429"
+],
+"fx/contact-sheet-hook/fx.js": [
+"94c2ade071e5db482669d623e54d264cdec2e3865e5fbcab5354c511d8cfbc2d"
+],
+"fx/contact-sheet-hook/gen.py": [
+"14ab1712ea38a2f8472c0a29bf41bc8937ff0303b6bd155bc4217d3d1b62cec0"
+],
+"fx/eyedropper-grade/fx.html": [
+"cef0764b4b242f6862d848ff495e880c064183b3846c2604553db503caa60c86"
+],
+"fx/eyedropper-grade/fx.js": [
+"a678539c1508b2f58511a77e2ea9f41efea8e74863db06a9ca37e0535bcdb10c"
+],
+"fx/eyedropper-grade/gen.py": [
+"ab8264c72308870a1f318a573d15189fcd148404e4c5e1cc5cfcc082a53a70b7"
+],
+"fx/eyedropper-grade/make_grain.py": [
+"2db56ecaff50fdbbc249c777aaf4de2be160b31506c3e3b216242a9928f44078"
+],
+"fx/file-drop/facts.py": [
+"04efb3ea4229926f1de24e8576bb051eef2260e606a4385a6f4621936521034c"
+],
+"fx/file-drop/fx.html": [
+"895224ee2509b8840678affcf036003d738b2e2bfae0326b61285e81d22f9e30"
+],
+"fx/file-drop/fx.js": [
+"35acbbea2b26a103bd72de3c0f3f8499736e891ac3a20ae55668c7adc7486169"
+],
+"fx/film-look/fx.html": [
+"44764ec6237e0612bba54e3a01c715f6431f1814875049644281c6faac3c9e2a"
+],
+"fx/film-look/fx.js": [
+"2c2a8d3682cca472682bc5db45e5defe8d55e99620095f8f25ed3db631d32abe"
+],
+"fx/film-look/make_grain.py": [
+"2db56ecaff50fdbbc249c777aaf4de2be160b31506c3e3b216242a9928f44078"
+],
+"fx/giant-captions/fx.html": [
+"5fe651b9761c4b599f23710afec4f9a022aa9a6d59035069abc77d4f4723e64b"
+],
+"fx/giant-captions/fx.js": [
+"c520535be96e29931e792c0157cb1fb560917de86e5a14de008e6925e27b2b2d"
+],
+"fx/grade-slider/fx.html": [
+"4e319e827890dc8a5dc889d745b08b01fd517461b3000314f3a743c869ea6435"
+],
+"fx/grade-slider/fx.js": [
+"a57b09b0f477695a84bb97830d27a7391f06f2e4e84a07bbadc3dd28fc051b59"
+],
+"fx/gravity-drop/fx.html": [
+"3f030b7f24322e8c5f7a0879aefd0388af8cb4d95cfa5842fa77e05d1978eecb"
+],
+"fx/gravity-drop/fx.js": [
+"909b2528cb4a95af2a11d00455a4b4ba12d7ae3fa6b736f05246edb30ade6d0a"
+],
+"fx/gravity-drop/gen.py": [
+"e14e1e996ad1f9c2c015215a3e1e8588ae8d3b639dd2be30dda081814d3830ac"
+],
+"fx/grease-pencil-sheet/fx.html": [
+"98625cdf0569b3a7d5839b69d5e5618017bfc49a304decafab91cb43c20c28f9"
+],
+"fx/grease-pencil-sheet/fx.js": [
+"c6826e6449da39a9a78747e7af37718739fcaa1b68f183816b8539cd02c05678"
+],
+"fx/grease-pencil-sheet/gen.py": [
+"8a2ae7964cb58bc59771327ebc013db54bada029d2099b82a566b8101a47e441"
+],
+"fx/grid-collapse/fx.html": [
+"f240f461ca0a126a1d02757053bb4da639cd3c74b68c1cc482b6c7d512bc9e30"
+],
+"fx/grid-collapse/fx.js": [
+"5a5f9bbd9b889496a181738d8bdb608fbdeb1251f2ef5a4c3abd5aa2d0377f61"
+],
+"fx/icon-strike/fx.html": [
+"46c6b230e9e82b03e5e1c521136666c36ed3562b1862049f175e65a5082b2068"
+],
+"fx/icon-strike/fx.js": [
+"17c9337fd6363aa798bdb54272443f0f37ecf984d4f847db33d60b53a88e472b"
+],
+"fx/icon-strike/icons.py": [
+"c1ca593ef4b4802ddf190627a9695ba01d3c63cda16282706774439e66b1b57c"
+],
+"fx/intertitle/fx.html": [
+"5c4d688acbaa6fc9eff9d670cea369c63c641bfcd3f920b6e3e9904527a5854e"
+],
+"fx/intertitle/fx.js": [
+"0a855d67ae03da9f6d0eb44c48bda9d9f6ef6909e10a1f6cbbd9e20cd807afad"
+],
+"fx/intertitle/mkgrain.py": [
+"d003a6b037f334d6b81b1ebcf44a8f0a0160d2b4a64708a24ae8dee07cbfde3a"
+],
+"fx/jiggle-delete/fx.html": [
+"2655a1a7a676b72102bc5bdc451bd774286769c9a1a967b1273551f0a430c082"
+],
+"fx/jiggle-delete/fx.js": [
+"be781987998a6de0c4461a0fd56f03cd9b45edddc0740d2bc7d9acfbade7ae5a"
+],
+"fx/keycaps/fx.html": [
+"b4814a8ea8cd27c1412266b88c1c9826a07f3592cfeab6a1a5391c9e8c349631"
+],
+"fx/keycaps/fx.js": [
+"15e8b050c57a89b55858a776d496d33057b6e64adeaed8ca60f16c442a0c179e"
+],
+"fx/kinetic-hook-front/fx.html": [
+"459f5e01b518db3b8b00ac8d5dabc93314edde30c8fbb21580c35c42b8a8e9cc"
+],
+"fx/kinetic-hook-front/fx.js": [
+"7778138928094c87ac665f224ef25ed7ef06ef8ccb48bcc029b1a3bfb493d0bd"
+],
+"fx/kinetic-hook-front/mkmask.py": [
+"230638b89157e86a08d48cf84473f84635b10cd53288e43cf00f20b2478e8622"
+],
+"fx/kinetic-hook/fx.html": [
+"5a6a7723845ef9a604718efe35d5c4dc516c16a566b7378c988b0290c8e0f266"
+],
+"fx/kinetic-hook/fx.js": [
+"7eb489d78e6b1a63f6e263afa6f3b194b6428125161227b358f5b9d1ef08cbab"
+],
+"fx/knockout-captions/fx.html": [
+"99c8391600f43e8bb5351e3bb46af257f601a53c07612b7518ff3f084c8d041c"
+],
+"fx/knockout-captions/fx.js": [
+"981f3cbae1cab585cde545cd3c9cf36710cfba29264ce3aecf35d3529a6f884f"
+],
+"fx/lens-ring/fx.html": [
+"82213ce7b972e52f9f0ea9571e8aeb6c4568f192104ed71539e08db0812f8fc1"
+],
+"fx/lens-ring/fx.js": [
+"279f62bb4b9b6c6e524f5f5c9bc472aadb8e8e3b422d4b69d426dd9f29d1c73c"
+],
+"fx/live-markup/fx.html": [
+"87597f38882b1cd822fd5e0a7e719f420ed78e98ae441eb1eff147db2b317ad9"
+],
+"fx/live-markup/fx.js": [
+"06089e84fcbcc14d51b92bdae775c05de62a38373e5e57c04300ea7973e4304d"
+],
+"fx/live-markup/track.json": [
+"b177af635ed9ec20987c2b0feff9326a37c243894cab166ab52b50083028d92c"
+],
+"fx/live-markup/track.py": [
+"2ed455a161dc02ac55bfa67855e121183997befccb786c744e60c99db162177d"
+],
+"fx/magazine-cover/fx.html": [
+"9b358e8f08139fbf2ba3118a0be559a254c337eff5c6cc6a98b7acee0c727303"
+],
+"fx/magazine-cover/fx.js": [
+"4c27a74ec9333fbc472b056ee0f1bf578774cff6de382e2728c087716dc1d63c"
+],
+"fx/magazine-cover/mask.py": [
+"01ad6a835d8a0a1fbf475cb607a577e42e2515caaccdc16f24b5758c70f36f9f"
+],
+"fx/mood-curtain/fx.html": [
+"8dde896060ae1b693e466330e8c490bd139f09c0df035a1f53232739987978b9"
+],
+"fx/mood-curtain/fx.js": [
+"ab9c4ec4d7028a8febb2d4259131d57a013a2729c2e54a458515829c87cef9fb"
+],
+"fx/mood-curtain/make_grain.py": [
+"fd591e4eaf22e39fe1571257ce5d1e2e4265de8617c92413701f79bc310225c7"
+],
+"fx/nle-timeline/fx.html": [
+"652f18676892bdd49a8920783bfe518bf1eaaed9174d82e66e92cbf8ec1f76f6"
+],
+"fx/nle-timeline/fx.js": [
+"91d81d2bfb5be38c2f89aa92433ea1c5df06d7602c7ebe303901566a77ba1c8c"
+],
+"fx/nle-timeline/gen.py": [
+"fa17fe53ff1705ad04f491a3437a9f6d1fa24ce4c9c7a8efa985d3fc1a72a4ac"
+],
+"fx/odometer-recursion/fx.html": [
+"ee673ab3d9adb9c698d9a325c145060ff7b06dfa2fb0ff39c47477104616ee54"
+],
+"fx/odometer-recursion/fx.js": [
+"0aebf802d76f125042675f2b221e7847ace0c3167305d631c01c5462970b3bdf"
+],
+"fx/page-scroll/capture.py": [
+"bf176efcd62a7977cde7a11ae172f2c3d670f5f9d6f89236e7042c177b99ee09"
+],
+"fx/page-scroll/fx.html": [
+"71e540e1cfc7172e7db1487c49c03f1e2047f7454a434e956ecf8dc8e06d383c"
+],
+"fx/page-scroll/fx.js": [
+"dd5760334367176c60cfdbd83e4153cbb1ca04b7d18edd410e29b5164c2e99fd"
+],
+"fx/picture-dive/fx.html": [
+"c8d7bfd5d2e29e8574ab2cfc6d010b25aeb6e7fb41c57f456152974ffb4dd5b9"
+],
+"fx/picture-dive/fx.js": [
+"7473d906148913da21c1ec9e65e108e2e2b638f4671631630a5f5836f70766d1"
+],
+"fx/playing-grid/fx.html": [
+"527afb345c55114757f40647e69c87379e47aba145370050b4ee42e02fbc41bc"
+],
+"fx/playing-grid/fx.js": [
+"916cb9cccb3cb92e09fe17085edafaf4d6203df17421837e8b16c91c80762a79"
+],
+"fx/projected-film/fx.html": [
+"1264c2355bd9d812cc79cc65ff25e59d6c7c58c5f3845d101cc76d9b158db618"
+],
+"fx/projected-film/fx.js": [
+"79392512211d34423e5b69b41e0e92026e103f2ddbf5f64f3b51a189eb291916"
+],
+"fx/projected-film/gen.py": [
+"ebb13c447211c41397f60d065c1110881fb51741c613aa329b5fbaf77804066d"
+],
+"fx/projected-film/make_grain.py": [
+"2db56ecaff50fdbbc249c777aaf4de2be160b31506c3e3b216242a9928f44078"
+],
+"fx/prompt-bar/fx.html": [
+"29fcd58e9605596acb1d985a077708a49735b7789eabc4eb9d6e18856b86d45f"
+],
+"fx/prompt-bar/fx.js": [
+"cfefe29b2865ed24996195997e6be177b63849f72dc6e372695a42cb6e223380"
+],
+"fx/prompt-bar/gen.py": [
+"9a85bbc2e4c71d4034e3b317e0c2da69977fbb465b40fd729e4d08e1cf1e3d5b"
+],
+"fx/receipt-printer/fx.html": [
+"c0a01319e6e150eb1768c1420b90fc9d68cca9d6846bebc3fdb96a20be521f8c"
+],
+"fx/receipt-printer/fx.js": [
+"9a2deafd6de1bbed5c1f645a5bac3324440b0ae152a84ea08394901596dc9816"
+],
+"fx/receipt-printer/gen.py": [
+"c3efe626c5c9186976813fe28c755d1eab70f3ee68d0334658023c01646fe36f"
+],
+"fx/reel-cascade/fx.html": [
+"f980b8336a06f08741891bd4c08e414a9ae789ed0681f4125faca36d8cdc6700"
+],
+"fx/reel-cascade/fx.js": [
+"8bcc691fa12dd76c92fba2f046062573a8bcd1b7a1dd3eaf608166353c5620e0"
+],
+"fx/reel-cascade/mkclips.py": [
+"b839ff954959565fcb639d73b5ccb7fb3cc1981200ba5fcf525e8991a068ea45"
+],
+"fx/reel-feed/fx.html": [
+"0602e76692273999591e346614e767168e93795da42497db0c23cc37c1656981"
+],
+"fx/reel-feed/fx.js": [
+"ffd3e03e8f31ef1f555af872ac5158bf2b79bbfa1ae62a1957c514e03b103f00"
+],
+"fx/screenplay-page/fx.html": [
+"f719dcd0c3161032c7cf9b9f21b1a5cc75e04ab25a04a62e563b1feca448d873"
+],
+"fx/screenplay-page/fx.js": [
+"434d070a77761507969365895d8b3f3d14402694d4daabeb1cd9b93303e9461c"
+],
+"fx/shape-transitions/fx.html": [
+"9ae61553c93e7703d3b788d27b4e734d1fe3cb6d290a4d4fc391a8e8723a2f32"
+],
+"fx/shape-transitions/fx.js": [
+"e066ff4e0fe69a946e353c2e3b79adca1144c05b1f9c2a151ea22a32cecb6f0f"
+],
+"fx/shape-transitions/handles.py": [
+"2b1f3ea3fb5d26653e7c973b46420cba5b4c51dbbda1157be8692483c2681587"
+],
+"fx/storyboard-deck-flip/fx.html": [
+"f19badea64347c5d133176861ea8d899811cf78e7420eb933ccc8ee2aeeb7143"
+],
+"fx/storyboard-deck-flip/fx.js": [
+"80cb0572220eca9b98a06578c60746a838bdb2efb217759bf2ec6af79eeca3f4"
+],
+"fx/storyboard-deck-note/fx.html": [
+"a3de09c2a1441276e070867bb745f9c55440ae23ae534ed0fc0491af08addc12"
+],
+"fx/storyboard-deck-note/fx.js": [
+"953af397a564134edb500fd2c6c62fe96ec1fcad9ea858e66d8eaa48a921f235"
+],
+"fx/storyboard-deck/fx.html": [
+"e4f357c66ffe856330c2c271f35c17ae05ec8a34e61d4e5e36075a0f6a8894e3"
+],
+"fx/storyboard-deck/fx.js": [
+"aa9fd823d536065d59294ce991878875a46fa36c396a0d0fba14ed21bb1144b3"
+],
+"fx/storyboard-deck/gen.py": [
+"642f38f427466eaab7dd28099c4da894554817f120cbe00072b01e34e9ed1873"
+],
+"fx/title-card-dive/fx.html": [
+"f5ebad30d0c3240d02a59d26bb16d408b996f1f0a077abe4735a349809811c17"
+],
+"fx/title-card-dive/fx.js": [
+"5120d9ac4e1565f16f415b5b6b162d8c0770bfe24d59bc1649dc78f8c4491401"
+],
+"fx/video-backdrop-label/fx.html": [
+"6401213dfd4fd5be8012be14df387fd9d4380dc470c1fac54e75a480239ec5cb"
+],
+"fx/video-backdrop-label/fx.js": [
+"33c38822106609abf12303f22cc160d93f75cb2d9c39b8b8d23e1b98260dbb12"
+],
+"fx/video-backdrop/fx.html": [
+"e1695f7b884eec0fd95b9665582cefffa26fda4d72472eddb5d85cdf3bf70ab1"
+],
+"fx/video-backdrop/fx.js": [
+"d679924f368a8619bd651d1771b60d00a923eb34788870e631474d9734b3f22d"
+],
+"fx/video-backdrop/mkclips.py": [
+"b3c82097edc118e7dee66686ad80463e1509525af5969a89c78dcb8c745f8934"
+],
+"fx/video-card/energy.py": [
+"5d30a5ed82fc1dc9ea1ff3be7176178e85da704f1525a9c91b8f72d3e9aa59c3"
+],
+"fx/video-card/fx.html": [
+"3fca60fe5679cc91860731c7c0efd697911c29645e95088c346a21a61e18a13d"
+],
+"fx/video-card/fx.js": [
+"6f0e1635f048a1ccce8ddfc99b11a6b2edba0807b9cd1439a4929d0b7280bf1e"
+],
+"fx/word-stamp/fx.html": [
+"deea7fd32eed4d382b2f185da3dd96a0d73af5c31723d307db895a4c1949fa1b"
+],
+"fx/word-stamp/fx.js": [
+"af65c7b2d51f99d5cfd5c0acfad44ea88cf54b04a0653218ec4b2bb44a948a32"
+],
+"fx/word-stamp/mkmask.py": [
+"588db6b238fa60703b9b81017e688b95420501d6eaaac1723de37b2c6bedaf99"
+]
+}

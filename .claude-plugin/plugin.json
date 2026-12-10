@@ -1,0 +1,10 @@
+{
+  "name": "fempreneur-reels",
+  "version": "0.1.0",
+  "description": "Your footage in, a finished vertical reel out, in your own style. One command, every format: hi-fi, lo-fi, showcase, yap, voiceover, animation and b-roll. Storyboard first, then a finished video or an editable CapCut draft.",
+  "author": { "name": "fempreneurcoach" },
+  "homepage": "https://github.com/fempreneurcoach/fempreneurcoach-reelsediting",
+  "repository": "https://github.com/fempreneurcoach/fempreneurcoach-reelsediting",
+  "license": "MIT",
+  "keywords": ["video", "reels", "tiktok", "shorts", "editing", "talking-head", "voiceover", "b-roll", "captions", "motion-graphics", "capcut"]
+}

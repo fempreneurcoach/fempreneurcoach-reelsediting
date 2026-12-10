@@ -1,0 +1,12 @@
+{
+  "name": "fempreneur-reels",
+  "owner": { "name": "fempreneurcoach" },
+  "metadata": { "description": "Fempreneur Reels: every reel format in one editing plugin" },
+  "plugins": [
+    {
+      "name": "fempreneur-reels",
+      "source": ".",
+      "description": "Your footage in, a finished vertical reel out, in your own style. Every format from one command."
+    }
+  ]
+}

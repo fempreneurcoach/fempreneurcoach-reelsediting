@@ -1,6 +1,6 @@
 ---
 name: reels
-description: Fempreneur Reels. Turns footage into a finished vertical video (Reels, TikTok, Shorts) in the creator's own style - a J-cut edit, captions, type behind their head, hand-built motion graphics and sound effects - with an interactive storyboard they comment on before anything renders. Modes - hi-fi (produced, full-screen data cards), lo-fi (phone selfie, overlays, word-by-word captions) and showcase (a different hand-built motion graphic on every beat). The first run builds their style from a brand file, 2 or 3 inspiration videos, or four questions, and it shapes how every mode edits. Use when someone asks to edit a talking-head video or reel, types /fempreneur-reels:reels, /fempreneur-reels:setup or /fempreneur-reels:style, or wants to set up or change their video style.
+description: Fempreneur Reels. Turns footage into a finished vertical video (Reels, TikTok, Shorts) in the creator's own style - a J-cut edit, captions, type behind their head, hand-built motion graphics and sound effects - with an interactive storyboard they comment on before anything renders. Modes - hi-fi (produced, full-screen data cards), lo-fi (phone selfie, overlays, word-by-word captions) and showcase (a different hand-built motion graphic on every beat). The first run builds their style from a brand file, 2 or 3 inspiration videos, or four questions, and it shapes how every mode edits. Use when someone asks to edit a talking-head video or reel, pull reels out of a long video (Live, podcast, webinar), types /fempreneur-reels:reels, /fempreneur-reels:setup or /fempreneur-reels:style, or wants to set up or change their video style.
 ---
 
 # Fempreneur Reels
@@ -81,6 +81,12 @@ How each mode edits is the creator's, not the kit's: their `STYLE.md` has a sect
 `modes` block (hook shape, caption rhythm, camera, transitions, how a big word lands; `KIT/kit/STYLE_PACK.md`).
 Read the mode file, then the creator's `STYLE.md` and `modes` for that mode, before step 3; where they disagree with
 the mode file, the creator wins.
+
+## Pull Reels (from a long video)
+When the creator hands over a long video (a Live replay, podcast, webinar, course lesson or YouTube video, usually
+over 3 minutes) and wants reels out of it ("pull reels", "find the reels in my Live", "clip my podcast"), follow
+`KIT/modes/PULL.md`: listen, find and rank the moments, show the shortlist with frames, then `pull.py make` turns
+each pick into a normal project in the mode they choose, and the edit continues from step 2 below.
 
 ## Effects by name
 Every showcase effect has a name: its folder in `KIT/fx/LIBRARY.md` (`receipt-printer`, `keycaps`,

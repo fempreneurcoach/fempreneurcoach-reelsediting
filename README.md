@@ -23,6 +23,7 @@ nothing renders until you say go.
 - **Hi-fi**: produced. Two framings of one take, full-screen data cards, type behind your head.
 - **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head.
 - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
+- **Pull Reels**: hand it a long video (a Live, podcast or webinar) and get the best moments back as reels.
 
 Everything you make, and your style, lives in `~/fempreneur-reels/`. Updates never touch it.
 

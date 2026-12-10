@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fempreneur Reels · Effects</title>
+<style>
+:root{
+  --bg:#f6f3ee;--surface:#fff;--ink:#1d1b19;--muted:#6f6860;--line:#e6e0d7;--accent:#c2416b;--accent-ink:#fff;
+  --stage:#1d1b19;--chip:#efe9e1;--shadow:0 1px 2px rgba(29,27,25,.06),0 8px 24px rgba(29,27,25,.07);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171513;--surface:#211e1b;--ink:#f3ede5;--muted:#a89f94;--line:#35302b;--accent:#ec6f97;--accent-ink:#1b1214;
+  --stage:#0e0d0c;--chip:#2b2723;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Inter,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:20px;padding:18px 0 12px;flex-wrap:wrap}
+h1{font-size:22px;letter-spacing:-.3px;margin:0;white-space:nowrap}
+h1 span{color:var(--muted);font-weight:500}
+.search{flex:1;min-width:220px;max-width:460px;position:relative}
+.search input{width:100%;padding:10px 14px 10px 36px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+.tabs,.groups{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab,.g{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-size:14px}
+.g{font-size:13px;padding:4px 11px;background:transparent}
+.tab[aria-pressed=true],.g[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab b{font-weight:600;opacity:.55;margin-left:4px;font-size:12px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:auto;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--accent);width:16px;height:16px}
+main{padding:22px 0 160px}
+.shelf h2{font-size:17px;margin:26px 0 4px}
+.shelf p.lead{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;transition:border-color .15s,transform .15s;text-align:left;padding:0}
+.card:hover{transform:translateY(-2px)}
+.card[aria-pressed=true]{border-color:var(--accent)}
+.stage{position:relative;aspect-ratio:9/12;background:var(--stage);overflow:hidden}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage.v img,.stage.v video{object-fit:cover}
+.stage video{opacity:0;transition:opacity .2s}
+.card:hover .stage video.ready{opacity:1}
+.stage .none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;color:#d8d0c6;font-weight:600;font-size:15px}
+.badge{position:absolute;left:10px;top:10px;font-size:11px;font-weight:600;letter-spacing:.3px;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(4px)}
+.tick{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.card[aria-pressed=true] .tick{background:var(--accent);color:var(--accent-ink)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.title{font-weight:650;font-size:15px;line-height:1.25}
+.tag{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.when{font-size:12.5px;color:var(--ink);opacity:.8}
+.when:before{content:"Use when: ";font-weight:600}
+.name{margin-top:auto;align-self:flex-start;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip);padding:3px 8px;border-radius:6px}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);transform:translateY(100%);transition:transform .2s}
+.tray.on{transform:none}
+.tray .wrap{display:flex;gap:16px;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.picked{display:flex;gap:6px;flex-wrap:wrap;flex:1;min-width:240px}
+.pk{font:12px ui-monospace,Menlo,monospace;background:var(--chip);border-radius:6px;padding:4px 4px 4px 9px;display:inline-flex;gap:6px;align-items:center}
+.pk button{border:0;background:transparent;opacity:.6;padding:0 4px;font-size:14px}
+.line{font:13px ui-monospace,Menlo,monospace;color:var(--muted);flex-basis:100%;order:3;word-break:break-word}
+.copy{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:10px 18px;font-weight:650}
+.clear{background:transparent;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+footer{color:var(--muted);font-size:12px;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <h1>Effects <span>· Fempreneur Reels</span></h1>
+   <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search: receipt, chat, counter, transition…" autocomplete="off"></label>
+   <span class="count" id="count"></span>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="groups" id="groups"></div>
+ </div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="tray" id="tray"><div class="wrap">
+ <div class="picked" id="picked"></div>
+ <button class="clear" id="clear">Clear</button>
+ <button class="copy" id="copy">Copy request</button>
+ <div class="line" id="line"></div>
+</div></div>
+<footer class="wrap">Tap an effect to pick it, then copy the request and paste it into Claude with your clip. HyperFrames effects
+come from the open-source HyperFrames catalog by HeyGen (Apache 2.0, catalog revision {{HF_REV}}); their previews load from HeyGen's site.</footer>
+<script>
+const DATA=/*DATA*/null;
+const SHELVES=[
+ {id:"mine",label:"Your saved effects",lead:"Effects you made or changed and saved to your own library."},
+ {id:"fx",label:"Effects",lead:"Hand-built motion graphics, made for vertical talking-head reels. Each comes out in your fonts and colours. The heart of showcase, and usable in hi-fi and lo-fi too."},
+ {id:"cards",label:"Data cards",lead:"Full-screen motion-graphic cards for numbers, charts and proof. Built for hi-fi."},
+ {id:"hf",label:"HyperFrames",lead:"The HyperFrames catalog: scenes, transitions, text, captions, charts, cursors, 3D and more. Hover to play. Many are built wide (16:9); tick “Vertical only” for the ones already made 9:16, or pick any and it gets re-laid out for a reel."}
+];
+const picked=new Set(JSON.parse(localStorage.getItem("frx-picked")||"[]"));
+let shelf="all",group="",q="",vOnly=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function tabs(){
+  const n=id=>DATA.filter(d=>d.shelf===id).length;
+  const list=[{id:"all",label:"All",n:DATA.length},...SHELVES.filter(s=>n(s.id)).map(s=>({...s,n:n(s.id)}))];
+  $("#tabs").innerHTML=list.map(t=>`<button class="tab" data-s="${t.id}" aria-pressed="${shelf===t.id}">${esc(t.label)}<b>${t.n}</b></button>`).join("")+
+   `<label class="toggle"><input type="checkbox" id="v" ${vOnly?"checked":""}> Vertical only</label>`;
+  const gs=shelf==="hf"?[...new Set(DATA.filter(d=>d.shelf==="hf").map(d=>d.group))].filter(Boolean):[];
+  $("#groups").innerHTML=gs.length?[`<button class="g" data-g="" aria-pressed="${!group}">Every category</button>`,...gs.map(g=>`<button class="g" data-g="${esc(g)}" aria-pressed="${group===g}">${esc(g)}</button>`)].join(""):"";
+}
+function match(d){
+  if(shelf!=="all"&&d.shelf!==shelf)return false;
+  if(group&&d.group!==group)return false;
+  if(vOnly&&!d.vertical)return false;
+  if(!q)return true;
+  const hay=(d.title+" "+d.id+" "+d.tagline+" "+d.when+" "+d.group+" "+(d.tags||[]).join(" ")).toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+}
+function card(d){
+  const media=d.poster?`<img loading="lazy" src="${esc(d.poster)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'none',textContent:${esc(JSON.stringify(d.title))}}))">`:`<div class="none">${esc(d.title)}</div>`;
+  const vid=d.video?`<video muted loop playsinline preload="none" data-src="${esc(d.video)}"></video>`:"";
+  const badge=d.shelf==="hf"?(d.kind==="block"?"Scene":"Component"):d.shelf==="cards"?"Card":d.group;
+  return `<button class="card" data-pick="${esc(d.pick)}" aria-pressed="${picked.has(d.pick)}">
+   <div class="stage ${d.vertical?"v":""}">${media}${vid}<span class="badge">${esc(badge)}</span><span class="tick">${picked.has(d.pick)?"✓":"+"}</span></div>
+   <div class="body"><div class="title">${esc(d.title)}</div><div class="tag">${esc(d.tagline)}</div>
+   ${d.when?`<div class="when">${esc(d.when)}</div>`:""}<span class="name">${esc(d.pick)}</span></div></button>`;
+}
+function render(){
+  tabs();
+  const hits=DATA.filter(match);
+  $("#count").textContent=`${hits.length} of ${DATA.length}`;
+  if(!hits.length){$("#main").innerHTML=`<div class="empty">Nothing matches “${esc(q)}”. Try another word.</div>`;return}
+  $("#main").innerHTML=SHELVES.map(s=>{
+    const xs=hits.filter(d=>d.shelf===s.id); if(!xs.length)return "";
+    return `<section class="shelf"><h2>${esc(s.label)} <span style="color:var(--muted);font-weight:500">${xs.length}</span></h2><p class="lead">${esc(s.lead)}</p><div class="grid">${xs.map(card).join("")}</div></section>`;
+  }).join("");
+  tray();
+}
+function tray(){
+  const xs=[...picked];
+  localStorage.setItem("frx-picked",JSON.stringify(xs));
+  $("#tray").classList.toggle("on",xs.length>0);
+  $("#picked").innerHTML=xs.map(p=>`<span class="pk">${esc(p)}<button data-un="${esc(p)}" aria-label="Remove">×</button></span>`).join("");
+  $("#line").textContent=request();
+}
+function request(){
+  const xs=[...picked]; if(!xs.length)return "";
+  const anyFx=xs.some(p=>!p.startsWith("card:")&&!p.startsWith("hf:"));
+  const anyCard=xs.some(p=>p.startsWith("card:"));
+  const mode=anyFx?"showcase":anyCard?"hifi":"";
+  return `/fempreneur-reels:reels ${mode?mode+" ":""}<your clip>, use these effects: ${xs.join(", ")}`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-s],[data-g],[data-pick],[data-un],#copy,#clear"); if(!t)return;
+  if(t.dataset.s!==undefined){shelf=t.dataset.s;group="";render();window.scrollTo(0,0);return}
+  if(t.dataset.g!==undefined){group=t.dataset.g;render();return}
+  if(t.dataset.un!==undefined){picked.delete(t.dataset.un);render();return}
+  if(t.dataset.pick!==undefined){const p=t.dataset.pick;picked.has(p)?picked.delete(p):picked.add(p);
+    t.setAttribute("aria-pressed",picked.has(p));t.querySelector(".tick").textContent=picked.has(p)?"✓":"+";tray();return}
+  if(t.id==="clear"){picked.clear();render();return}
+  if(t.id==="copy"){navigator.clipboard.writeText(request()).then(()=>{t.textContent="Copied ✓";setTimeout(()=>t.textContent="Copy request",1400)})}
+});
+document.addEventListener("change",e=>{if(e.target.id==="v"){vOnly=e.target.checked;render()}});
+$("#q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();render()});
+document.addEventListener("mouseover",e=>{const c=e.target.closest(".card");const v=c&&c.querySelector("video[data-src]");
+  if(v&&!v.src){v.src=v.dataset.src;v.addEventListener("canplay",()=>v.classList.add("ready"),{once:true})}
+  if(v)v.play().catch(()=>{})});
+document.addEventListener("mouseout",e=>{const c=e.target.closest(".card");const v=c&&c.querySelector("video");if(v&&!c.contains(e.relatedTarget))v.pause()});
+render();
+</script>
+</body>
+</html>

@@ -97,9 +97,14 @@ Every showcase effect has a name: its folder in `KIT/fx/LIBRARY.md` (`receipt-pr
 - Match loosely ("the receipt one", "the film effect") to the closest row and say which one you picked. A name you
   can't match: say so and offer the two closest.
 - Named in a hi-fi or lo-fi request: effects are built for showcase; ask once whether to make it a showcase video.
-- **"What effects are there?"** (or `/fempreneur-reels:reels effects`): list them from LIBRARY.md, one line each (name, what it
-  does, the kind of line it's for), grouped by layer, and point to `docs/img/effects.jpg` for the pictures. No
-  project, no video.
+- **"What effects are there?"** (or `/fempreneur-reels:reels effects`): open the effects picker. Run
+  `python3 KIT/effects/build.py` (it rebuilds `KIT/effects/index.html` with the creator's own saved effects added),
+  then open that file in their browser (`open` on a Mac, `start ""` on Windows, `xdg-open` on Linux) and tell them
+  in one line: tap the effects they want, press "Copy request", paste it back here with their clip. The page shows
+  the kit's effects (`fx/`), the data cards (`cards/`) and the HyperFrames catalog. No project, no video. In a chat
+  with no browser to open, list the kit's effects from LIBRARY.md instead, one line each, grouped by layer.
+- **Names from the picker**: a plain name (`receipt-printer`) is a kit effect; `card:<name>` is a data card from
+  `KIT/cards/LIBRARY.md`; `hf:<name>` is an item from the HyperFrames catalog (`KIT/effects/hyperframes-catalog.json`).
 
 ## 1. Intake
 - The clip, the source it talks about (article, study, post, document) if there is one, and a short slug.

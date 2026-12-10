@@ -25,6 +25,12 @@ nothing renders until you say go.
 - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
 - **Pull Reels**: hand it a long video (a Live, podcast or webinar) and get the best moments back as reels.
 
+## Effects picker
+
+Say "what effects are there?" (or `/fempreneur-reels:reels effects`) and a page opens with every effect: the
+hand-built effects, the data cards and the HyperFrames catalog, with previews. Tap the ones you want, press
+**Copy request**, and paste it back with your clip.
+
 Everything you make, and your style, lives in `~/fempreneur-reels/`. Updates never touch it.
 
 ## Credits

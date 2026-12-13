@@ -116,6 +116,14 @@ Every showcase effect has a name: its folder in `KIT/fx/LIBRARY.md` (`receipt-pr
   with no browser to open, list the kit's effects from LIBRARY.md instead, one line each, grouped by layer.
 - **Names from the picker**: a plain name (`receipt-printer`) is a kit effect; `card:<name>` is a data card from
   `KIT/cards/LIBRARY.md`; `hf:<name>` is an item from the HyperFrames catalog (`KIT/effects/hyperframes-catalog.json`).
+- **Using an `hf:<name>` item** (showcase, or any mode where it fits as an overlay): install its source into the
+  project with the pinned CLI, `npx -y hyperframes@0.8.139 add <name> --dir <project>/hf --json --no-clipboard`
+  (it prints the files it wrote), and read them with the item's catalog row (tagline, size, length). Then build it
+  as one of this kit's effects: copy the closest kit effect's folder to `<project>/fx/hf-<name>/` and port the item's
+  motion into it under `KIT/kit/FX_BRIEF.md` (the item's colours and fonts become the creator's pack tokens, its
+  timing lands on the cue words, 1080x1920 framing; a 16:9 item is recomposed for vertical, never letterboxed). FX
+  agents get the installed file's path in their brief. The source is Apache-2.0: keep its licence header in the
+  ported file. If the install fails (offline, renamed item), say so and offer the two closest kit effects.
 
 ## 1. Intake
 - The clip, the source it talks about (article, study, post, document) if there is one, and a short slug.

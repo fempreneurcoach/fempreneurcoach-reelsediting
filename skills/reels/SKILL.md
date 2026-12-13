@@ -82,6 +82,11 @@ How each mode edits is the creator's, not the kit's: their `STYLE.md` has a sect
 Read the mode file, then the creator's `STYLE.md` and `modes` for that mode, before step 3; where they disagree with
 the mode file, the creator wins.
 
+## B-roll Ads
+A paid ad, not a reel for the feed ("b-roll ad", "ad", "Meta ad", "text over b-roll"): one silent continuous clip
+under screens of white boxes with black text. Follow `KIT/modes/ADS.md` with `KIT/pipeline/adbroll.py`; it has its own
+storyboard (`board`) and render, and none of the steps below apply. The creator's brand pack does not style ads.
+
 ## Pull Reels (from a long video)
 When the creator hands over a long video (a Live replay, podcast, webinar, course lesson or YouTube video, usually
 over 3 minutes) and wants reels out of it ("pull reels", "find the reels in my Live", "clip my podcast"), follow

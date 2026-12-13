@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{SLUG}} · ad storyboard</title>
+<style>
+:root{--ink:#141414;--muted:#6b6b6b;--hair:#e4e4e4;--paper:#f6f6f4;--accent:#141414}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+header{padding:28px 32px 8px}h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:var(--muted)}
+.wrap{padding:16px 32px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.scr{background:#fff;border:1px solid var(--hair);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.scr img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ddd}
+.meta{display:flex;justify-content:space-between;padding:10px 14px 0}.meta span{color:var(--muted)}
+.scr ul{margin:6px 0 0;padding:0 14px 0 30px;font-size:13px;color:#333}
+.scr textarea{margin:12px 14px 14px;min-height:64px;border:1px solid var(--hair);border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.probs{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:14px 18px;margin:0 0 20px}
+.probs h2{font-size:15px;margin:0 0 6px}.probs li{color:#b3261e}.probs li.ok{color:#1f7a4d;list-style:none;margin-left:-18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--hair);padding:12px 32px;display:flex;gap:12px;align-items:center}
+.bar textarea{flex:1;min-height:42px;border:1px solid var(--hair);border-radius:10px;padding:8px;font:inherit}
+button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:600 14px system-ui;cursor:pointer}
+#done{color:#1f7a4d;font-weight:600;display:none}
+</style></head><body>
+<header><h1>{{SLUG}}</h1><p>B-roll ad · {{DUR}}s · one continuous clip, silent. Write a note under any screen, then copy them all for Claude.</p></header>
+<div class="wrap">
+<div class="probs"><h2>Rule check</h2><ul>{{PROBLEMS}}</ul></div>
+<div class="grid">{{ROWS}}</div>
+</div>
+<div class="bar"><textarea id="all" placeholder="A note for the whole ad (optional)"></textarea>
+<button id="copy">Copy notes for Claude</button><span id="done">Copied. Paste them into Claude.</span></div>
+<script>
+const key='adboard:{{SLUG}}';const saved=JSON.parse(localStorage.getItem(key)||'{}');
+document.querySelectorAll('textarea').forEach(t=>{const k=t.dataset.i||'all';if(saved[k])t.value=saved[k];
+t.addEventListener('input',()=>{saved[k]=t.value;localStorage.setItem(key,JSON.stringify(saved))})});
+document.getElementById('copy').onclick=async()=>{const lines=['Notes on the ad storyboard for {{SLUG}}:'];
+document.querySelectorAll('textarea[data-i]').forEach(t=>{if(t.value.trim())lines.push('Screen '+t.dataset.i+': '+t.value.trim())});
+const a=document.getElementById('all').value.trim();if(a)lines.push('Whole ad: '+a);if(lines.length==1)lines.push('Looks good, render it.');
+const txt=lines.join('\n');try{await navigator.clipboard.writeText(txt)}catch(e){const r=document.createElement('textarea');r.value=txt;document.body.append(r);r.select();document.execCommand('copy');r.remove()}
+document.getElementById('done').style.display='inline'};
+</script></body></html>

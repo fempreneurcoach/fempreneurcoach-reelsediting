@@ -1,0 +1,6 @@
+# private client material for the guide: real frames, never in the public repo
+guide/real.json
+guide/img/real/
+# generated from guide/template.html by guide/build.py (it can carry client frames)
+guide/index.html
+__pycache__/

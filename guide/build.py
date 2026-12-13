@@ -33,24 +33,38 @@ def js(x):
 
 
 def main():
+    def vid(rel):
+        return rel if os.path.exists(os.path.join(HERE, rel)) else ""
     fx = []
     for c in table(os.path.join(KIT, "fx", "LIBRARY.md")):
         name = re.findall(r"`([^`]+)`", c[0])[0]
         fx.append(dict(id=name, pick=name, shelf="Effects", title=name.replace("-", " ").capitalize(),
-                       layer=plain(c[1]), what=short(c[2]), when=short(c[3], 120), img=f"img/fx/{name}.jpg"))
+                       layer=plain(c[1]), what=short(c[2]), when=short(c[3], 120), img=f"img/fx/{name}.jpg", vid=vid(f"img/fx/{name}.mp4")))
     for c in table(os.path.join(KIT, "cards", "LIBRARY.md")):
         name = re.findall(r"`([^`]+)`", c[0])[0]
         fx.append(dict(id=name, pick=f"card:{name}", shelf="Data cards", title=name.replace("-", " ").capitalize(),
                        layer=f"{plain(c[1])} card", what=short(c[2]), when=short(c[3], 120),
-                       img=f"img/cards/{name}.jpg"))
+                       img=f"img/cards/{name}.jpg", vid=vid(f"img/cards/{name}.mp4")))
     cat = json.load(open(os.path.join(KIT, "effects", "hyperframes-catalog.json")))
     hf = [dict(id=i["id"], t=i["title"], d=i.get("tagline") or "", g=i.get("group") or "", k=i.get("kind"),
                u=i.get("video") or "", tags=" ".join(i.get("tags") or []),
                v=bool(i.get("width") and i.get("height") and i["height"] > i["width"])) for i in cat["items"]]
     groups = {g["id"]: g["label"] for g in cat["groups"]}
     st = json.load(open(os.path.join(HERE, "styles.json")))["styles"]
+    # real client frames live only in the private, git-ignored real.json and img/real/ (never in the public repo)
+    rp = os.path.join(HERE, "real.json")
+    real = json.load(open(rp)) if os.path.exists(rp) else {}
+    for s in st:
+        s["real"] = [r for r in real.get(s["id"], []) if os.path.exists(os.path.join(HERE, r["src"]))]
     ads = "".join(f'<img src="img/steps/ad-screen{i}.jpg" alt="B-roll ad screen {i}">' for i in (1, 2, 4, 5))
     page = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
+    def step(m):
+        name = m.group(1)
+        for rel in (f"img/real/steps/{name}.jpg", f"img/steps/{name}.jpg"):
+            if os.path.exists(os.path.join(HERE, rel)):
+                return rel
+        return "img/standin.jpg"
+    page = re.sub(r"\{\{STEP:([a-z-]+)\}\}", step, page)
     page = (page.replace("{{FX}}", js(fx)).replace("{{HF}}", js(hf)).replace("{{ST}}", js(st))
             .replace("{{HFG}}", js(groups)).replace("{{AD_IMGS}}", ads))
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)

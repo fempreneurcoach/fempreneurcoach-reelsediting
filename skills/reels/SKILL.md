@@ -82,6 +82,12 @@ How each mode edits is the creator's, not the kit's: their `STYLE.md` has a sect
 Read the mode file, then the creator's `STYLE.md` and `modes` for that mode, before step 3; where they disagree with
 the mode file, the creator wins.
 
+## Styles by name and b-roll reels
+A request may name a style instead of a format ("Symptom Checklist", "Numbered Desk Yap", "a day-in-the-life
+voiceover"): look it up in `KIT/modes/STYLES.md`, use its format, follow its recipe. Reels with nobody talking to
+camera (text over b-roll, a montage, a voiceover over clips) follow `KIT/modes/BROLL.md` with `KIT/pipeline/adbroll.py
+--social`; none of the numbered steps below apply to them.
+
 ## B-roll Ads
 A paid ad, not a reel for the feed ("b-roll ad", "ad", "Meta ad", "text over b-roll"): one silent continuous clip
 under screens of white boxes with black text. Follow `KIT/modes/ADS.md` with `KIT/pipeline/adbroll.py`; it has its own

@@ -19,3 +19,7 @@
 ## Fetched at setup, not shipped in this repository
 - HyperFrames (https://github.com/heygen-com/hyperframes), Apache License 2.0: renders every graphic and the video.
 - ffmpeg, Node.js and the Python packages in `skills/reels/setup/requirements.txt`, each under its own license.
+
+## Inter typeface
+`skills/reels/ads/fonts/` holds Inter (Copyright 2016-2023 The Inter Project Authors), under the SIL Open Font
+License 1.1 (`skills/reels/ads/fonts/OFL.txt`). It sets the text of B-roll Ads.

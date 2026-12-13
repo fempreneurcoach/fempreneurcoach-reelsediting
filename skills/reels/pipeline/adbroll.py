@@ -1,6 +1,6 @@
 """B-roll Ads: one continuous clip under timed screens of white rounded boxes with black text.
 
-  python3 adbroll.py new <slug> <clip> [<clip2>]   make HOME/ads/<slug>/ad.json from a starter
+  python3 adbroll.py new <slug> <clip> [<clip> ...] [--social]   make HOME/ads/<slug>/ad.json from a starter
   python3 adbroll.py check <slug>                  read the ad against the rules, print every problem
   python3 adbroll.py board <slug>                  stills of every screen + a page to comment on (board.html)
   python3 adbroll.py render <slug>                 the finished 1080x1920 silent mp4 in HOME/ads/<slug>/out/
@@ -43,8 +43,27 @@ PAD_X, PAD_Y, GAP, RADIUS = 34, 20, 14, 22
 MARK_COL = {"x": (226, 59, 59), "check": (32, 160, 90), "dot": (20, 20, 20)}
 
 
+LOOK = {"name": "ad"}      # set by load(): "ad" (white boxes, black text, Inter) or "social" (the creator's own pack)
+
+
+def pack_font(role):
+    """the creator's display or text face from HOME/style (social look only), or None"""
+    try:
+        S = json.load(open(os.path.join(HOME, "style", "style.json")))
+        f = S["fonts"][role]
+        name = f"{f['family'].replace(' ', '')}-{'italic' if f.get('italic') else 'normal'}-{f.get('weight', 400)}.ttf"
+        path = os.path.join(HOME, "style", "fonts", name)
+        return path if os.path.exists(path) else None
+    except (OSError, KeyError, ValueError):
+        return None
+
+
 def font(weight, size):
     from PIL import ImageFont
+    if LOOK["name"] == "social":
+        path = pack_font("display" if weight == "ExtraBold" else "text")
+        if path:
+            return ImageFont.truetype(path, size)
     return ImageFont.truetype(os.path.join(FONTS, f"Inter-{weight}.otf"), size)
 
 
@@ -58,6 +77,7 @@ def ad_dir(slug):
 def load(slug):
     d = ad_dir(slug)
     A = json.load(open(os.path.join(d, "ad.json")))
+    LOOK["name"] = A.get("look", "ad")
     t = 0.0
     for s in A["screens"]:
         s["at"] = t
@@ -152,6 +172,15 @@ def draw_mark(draw, kind, x, y, s):
         draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c)
 
 
+def shadow_text(img, xy, text, f):
+    """a soft dark shadow under white text without a box, so it reads on any footage"""
+    from PIL import Image, ImageDraw, ImageFilter
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((xy[0] + 2, xy[1] + 4), text, font=f, fill=(0, 0, 0, 170), stroke_width=3,
+                            stroke_fill=(0, 0, 0, 170))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+
+
 def render_screen(screen, d):
     """one transparent 1080x1920 png: the screen's boxes stacked and centred on the text zone"""
     from PIL import Image, ImageDraw
@@ -159,13 +188,15 @@ def render_screen(screen, d):
     dr = ImageDraw.Draw(img)
     boxes = []
     for b in screen["blocks"]:
-        boxes.append((b["type"], boxes_for(b, dr, d)))
+        boxes.append((b, boxes_for(b, dr, d)))
     total = sum(h for _, bs in boxes for (_, _, _, h) in bs) + GAP * (sum(len(bs) for _, bs in boxes) - 1) \
         + 16 * (len(boxes) - 1)
     mid = (ZONE[0] + ZONE[1]) / 2
     y = int(max(160, min(mid - total / 2, H - 300 - total)))
     top = y
-    for t, bs in boxes:
+    for b, bs in boxes:
+        boxed = LOOK["name"] == "ad" or b.get("box", b["type"] in ("callout", "checklist", "image"))
+        ink = (10, 10, 10) if boxed else (255, 255, 255)
         for kind, p, w, h in bs:
             x = (W - w) // 2
             if kind == "image":
@@ -189,7 +220,8 @@ def render_screen(screen, d):
                     yy += 12
             else:
                 lines, f, sz, lg, mark, indent = p
-                dr.rounded_rectangle([x, y, x + w, y + h], radius=RADIUS, fill="white")
+                if boxed:
+                    dr.rounded_rectangle([x, y, x + w, y + h], radius=RADIUS, fill="white")
                 yy = y + PAD_Y
                 if mark and mark != "none":
                     draw_mark(dr, mark, x + PAD_X, yy + 2, sz)
@@ -198,7 +230,9 @@ def render_screen(screen, d):
                         lx = x + (w - dr.textlength(l, font=f)) / 2
                     else:
                         lx = x + PAD_X + indent
-                    dr.text((lx, yy - 2), l, font=f, fill=(10, 10, 10))
+                    if not boxed:
+                        shadow_text(img, (lx, yy - 2), l, f)
+                    dr.text((lx, yy - 2), l, font=f, fill=ink)
                     yy += sz + lg
             y += h + GAP
         y += 16
@@ -209,7 +243,7 @@ def render_screen(screen, d):
 
 def base_filter(A, d, n_in=0):
     """ffmpeg inputs and filter for the clip(s): cover 1080x1920, the face in the top half, silent, exact length"""
-    clips = A["clips"][:2]
+    clips = A["clips"][:2] if LOOK["name"] == "ad" else A["clips"]
     dur = float(A["duration"])
     ins, parts = [], []
     left = dur
@@ -223,8 +257,8 @@ def base_filter(A, d, n_in=0):
             f"[{n_in + i}:v]scale={int(W * zoom)}:{int(H * zoom)}:force_original_aspect_ratio=increase,"
             f"crop={W}:{H}:(iw-{W})/2:(ih-{H})*{fy:.3f},setsar=1,fps={FPS},format=yuv420p[c{i}]")
         left -= take
-    if len(clips) == 2:
-        parts.append("[c0][c1]concat=n=2:v=1:a=0[base]")
+    if len(clips) > 1:
+        parts.append("".join(f"[c{i}]" for i in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[base]")
     else:
         parts.append("[c0]null[base]")
     return ins, parts
@@ -257,6 +291,8 @@ STARTER = {
 
 
 def cmd_new(slug, *clips):
+    social = "--social" in clips
+    clips = [c for c in clips if c != "--social"]
     d = os.path.join(ADS, slug)
     if os.path.exists(os.path.join(d, "ad.json")):
         sys.exit(f"{d}/ad.json already exists")
@@ -272,6 +308,14 @@ def cmd_new(slug, *clips):
             except OSError:
                 shutil.copy2(c, dst)
         A["clips"].append({"src": os.path.relpath(dst, d), "start": 0.0, "focus_y": 0.35})
+    if social:
+        A["look"] = "social"
+        A["duration"] = 9
+        A["screens"] = [{"until": 9, "blocks": [
+            {"type": "heading", "text": "The hook line", "box": True},
+            {"type": "list", "mark": "dot", "items": ["Point one", "Point two", "Point three"]}]}]
+        for c in A["clips"][:-1]:
+            c["length"] = 2.0
     json.dump(A, open(os.path.join(d, "ad.json"), "w"), indent=2, ensure_ascii=False)
     for c in A["clips"]:
         print(f"clip {c['src']}: {ffprobe_dur(os.path.join(d, c['src'])):.1f}s")
@@ -284,14 +328,28 @@ BANNED = [("—", "an em dash"), ("–", "an en dash"), (" - ", "a spaced hyphen
 def problems(d, A):
     out = []
     dur = float(A["duration"])
-    if not 24 <= dur <= 30:
+    ad = LOOK["name"] == "ad"
+    if ad and not 24 <= dur <= 30:
         out.append(f"length {dur:.1f}s: keep B-roll ads between 24 and 30 seconds")
-    if not 1 <= len(A["clips"]) <= 2:
+    if not ad and not 5 <= dur <= 90:
+        out.append(f"length {dur:.1f}s: keep b-roll reels between 5 and 90 seconds")
+    if ad and not 1 <= len(A["clips"]) <= 2:
         out.append("use one continuous clip (two at most)")
+    for k in ("voice", "music"):
+        if A.get(k) and not os.path.exists(os.path.join(d, A[k])):
+            out.append(f"{k} missing: {A[k]}")
     for c in A["clips"]:
         p = os.path.join(d, c["src"])
         if not os.path.exists(p):
             out.append(f"clip missing: {c['src']}")
+    have = sum(float(c.get("length", 0)) for c in A["clips"][:-1]) if len(A["clips"]) > 1 else 0
+    last = A["clips"][-1] if A["clips"] else None
+    if len(A["clips"]) > 1 and last and os.path.exists(os.path.join(d, last["src"])):
+        if any("length" not in c for c in A["clips"][:-1]):
+            out.append("every clip but the last needs a length (seconds it plays)")
+        rest = ffprobe_dur(os.path.join(d, last["src"])) - last.get("start", 0)
+        if have + rest + 0.05 < dur:
+            out.append(f"the clips have {have + rest:.1f}s, the video needs {dur:.1f}s: add a clip or shorten")
     if len(A["clips"]) == 1 and A["clips"] and os.path.exists(os.path.join(d, A["clips"][0]["src"])):
         have = ffprobe_dur(os.path.join(d, A["clips"][0]["src"])) - A["clips"][0].get("start", 0)
         if have + 0.05 < dur:
@@ -307,7 +365,7 @@ def problems(d, A):
             words += len(txt.split())
             for ch, name in BANNED:
                 if ch in txt:
-                    out.append(f"screen {i}: {name} in \"{txt.strip()[:40]}\": Lu's voice uses none")
+                    out.append(f"screen {i}: {name} in \"{txt.strip()[:40]}\": the house style uses none")
             if b["type"] == "image" and not os.path.exists(os.path.join(d, b["src"])):
                 out.append(f"screen {i}: image missing: {b['src']}")
         need = 1.2 + words / 3.2
@@ -316,6 +374,8 @@ def problems(d, A):
         if length < 2.5:
             out.append(f"screen {i}: {length:.1f}s is too short to land")
         img, (top, bot) = render_screen(s, d)
+        if not ad:
+            continue
         if top < 560:
             out.append(f"screen {i}: the text starts at y {top}, over the face (keep it under 700): split the screen")
         if bot > 1500:
@@ -345,7 +405,7 @@ def source_time(A, d, t):
     left = t
     for i, c in enumerate(A["clips"]):
         src = os.path.join(d, c["src"])
-        have = ffprobe_dur(src) - c.get("start", 0)
+        have = float(c.get("length", ffprobe_dur(src) - c.get("start", 0)))
         if left < have or i == len(A["clips"]) - 1:
             return c, src, c.get("start", 0) + left
         left -= have
@@ -394,6 +454,45 @@ def cmd_board(slug):
     print(f"BOARD {bd}/board.html")
 
 
+def caption_track(A, d, work):
+    """word-by-word captions from the voiceover: Whisper words in groups of up to 3, a png per group, joined into
+    one overlay stream with ffmpeg's concat list (blank between groups)"""
+    from PIL import Image, ImageDraw
+    from pull import transcribe
+    words = transcribe(os.path.join(d, A["voice"]), d)
+    groups, cur = [], []
+    for i, (a, b, w) in enumerate(words):
+        cur.append((a, b, w))
+        gap = words[i + 1][0] - b if i + 1 < len(words) else 9
+        if len(cur) == 3 or gap > 0.35 or w.strip().endswith((".", "?", "!", ",")):
+            groups.append((cur[0][0], cur[-1][1] if gap > 0.35 else words[i + 1][0] if i + 1 < len(words) else b,
+                           "".join(x[2] for x in cur).strip()))
+            cur = []
+    capdir = os.path.join(work, "captions")
+    os.makedirs(capdir, exist_ok=True)
+    blank = os.path.join(capdir, "blank.png")
+    Image.new("RGBA", (W, H), (0, 0, 0, 0)).save(blank)
+    f = font("ExtraBold", 64)
+    lines, t = [], 0.0
+    y = int(A.get("caption_y", 1240))
+    for j, (a, b, text) in enumerate(groups):
+        if a > t:
+            lines += [f"file '{blank}'", f"duration {a - t:.3f}"]
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(img)
+        x = (W - dr.textlength(text, font=f)) / 2
+        shadow_text(img, (x, y), text, f)
+        dr.text((x, y), text, font=f, fill=(255, 255, 255))
+        png = os.path.join(capdir, f"c{j:04d}.png")
+        img.save(png)
+        lines += [f"file '{png}'", f"duration {max(0.05, b - a):.3f}"]
+        t = b
+    lines += [f"file '{blank}'", f"duration {max(0.05, float(A['duration']) - t):.3f}", f"file '{blank}'"]
+    lst = os.path.join(capdir, "list.txt")
+    open(lst, "w").write("\n".join(lines) + "\n")
+    return lst
+
+
 def cmd_render(slug):
     d, A = load(slug)
     p = problems(d, A)
@@ -405,7 +504,7 @@ def cmd_render(slug):
     work = os.path.join(d, "work")
     os.makedirs(work, exist_ok=True)
     ins, parts = base_filter(A, d)
-    n = len(A["clips"][:2])
+    n = len(A["clips"][:2] if LOOK["name"] == "ad" else A["clips"])
     last = "base"
     fade = 0.18
     for i, s in enumerate(A["screens"]):
@@ -420,12 +519,35 @@ def cmd_render(slug):
         parts.append(f"[{k}:v]format=rgba{fin}{fout}[o{i}]")
         parts.append(f"[{last}][o{i}]overlay=0:0:enable='between(t,{a:.3f},{u:.3f})'[v{i}]")
         last = f"v{i}"
+    k = n + len(A["screens"])
+    if A.get("voice") and A.get("captions"):
+        lst = caption_track(A, d, work)
+        ins += ["-f", "concat", "-safe", "0", "-i", lst]
+        parts.append(f"[{k}:v]format=rgba,fps={FPS}[cap]")
+        parts.append(f"[{last}][cap]overlay=0:0:eof_action=pass[vcap]")
+        last, k = "vcap", k + 1
+    audio = []
+    if A.get("voice"):
+        ins += ["-i", os.path.join(d, A["voice"])]
+        audio.append(f"[{k}:a]volume=1.0[a{len(audio)}]")
+        k += 1
+    if A.get("music"):
+        ins += ["-stream_loop", "-1", "-i", os.path.join(d, A["music"])]
+        vol = A.get("music_volume", 0.12 if A.get("voice") else 0.8)
+        audio.append(f"[{k}:a]volume={vol}[a{len(audio)}]")
+        k += 1
+    amap = []
+    if audio:
+        parts += audio
+        parts.append("".join(f"[a{i}]" for i in range(len(audio))) +
+                     f"amix=inputs={len(audio)}:normalize=0,apad[aout]" if len(audio) > 1 else "[a0]apad[aout]")
+        amap = ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
     out = os.path.join(d, "out")
     os.makedirs(out, exist_ok=True)
     dst = os.path.join(out, f"{slug}.mp4")
-    cmd = ["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(parts), "-map", f"[{last}]",
-           "-t", f"{float(A['duration']):.3f}", "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-           "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-r", str(FPS), dst]
+    cmd = ["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(parts), "-map", f"[{last}]", *amap,
+           "-t", f"{float(A['duration']):.3f}", *([] if amap else ["-an"]), "-c:v", "libx264", "-preset", "medium",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-r", str(FPS), dst]
     subprocess.run(cmd, check=True)
     for x in p:
         print("NOTE", x)
@@ -440,7 +562,7 @@ def main():
         sys.exit("slug: lowercase letters, digits and dashes")
     if c == "new":
         if not rest:
-            sys.exit("new <slug> <clip> [<clip2>]")
+            sys.exit("new <slug> <clip> [<clip2> ...] [--social]")
         cmd_new(slug, *rest)
     elif c == "check":
         sys.exit(1 if cmd_check(slug) else 0)

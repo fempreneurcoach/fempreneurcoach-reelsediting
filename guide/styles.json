@@ -1,0 +1,334 @@
+{
+ "styles": [
+  {
+   "id": "symptom-checklist",
+   "name": "Symptom Checklist",
+   "one_line": "You on camera, silent or lip-syncing, while a long list of symptoms or steps fills the screen.",
+   "when": "Signs-of lists, 'this helped my labs' protocols, self-diagnosis hooks that drive saves and keyword comments.",
+   "look": {
+    "layout": "Person full frame, centered or mid-activity (mirror, workout, couch); no talking to camera, just reacting or moving.",
+    "text": "Bold title top in white box; dense stacked list or paragraph centre-screen, small white sans with black outline or semi-opaque box.",
+    "motion": "Almost no cuts; one 5-11s clip, list appears instantly or scrolls up. Built to loop and be paused.",
+    "audio": "Trending audio or song snippet; no voiceover. Full explanation lives in the caption."
+   },
+   "mock": {
+    "bg": "Woman centered in a bright bathroom, looking at camera, slightly unimpressed expression",
+    "overlays": [
+     "Top: white rounded box, black bold text 'Signs of high cortisol'",
+     "Middle: 8-line bulleted list in white text with dark outline: 'waking 2-4am', 'jawline acne', 'bloating', 'no morning hunger'...",
+     "Bottom: small pill 'Comment RESET'"
+    ]
+   },
+   "format_fit": "B-roll reel (social)",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/DglGCcZhIxg/",
+     "views": 172993
+    },
+    {
+     "url": "https://www.instagram.com/reel/Df7j53oiLXp/",
+     "views": 125121
+    }
+   ]
+  },
+  {
+   "id": "aesthetic-text-montage",
+   "name": "Aesthetic Text Montage",
+   "one_line": "Pretty lifestyle clips set to a song, with one short line of text that carries the message.",
+   "when": "Hot takes, 'my life now' results, lifestyle-proof posts, contrarian one-liners. Fast to make, highly shareable.",
+   "look": {
+    "layout": "B-roll only: soft, golden-hour lifestyle clips (resort, coffee, walks, couple moments). Person seen but not talking.",
+    "text": "One small-to-medium lowercase line or short bullet list, centred or upper third, plain white, no box.",
+    "motion": "Slow, gentle cuts every 1-2s on the beat; no zooms or effects. 6-10s loop.",
+    "audio": "Trending song or soft audio clip; no voice."
+   },
+   "mock": {
+    "bg": "Sunlit pool deck at a resort, woman in linen walking away from camera",
+    "overlays": [
+     "Upper third: lowercase white text 'don't you want to know what i do?'",
+     "Centre: small bullet list 'low cortisol / small circle / work from anywhere'",
+     "Bottom: tiny music note + song name"
+    ]
+   },
+   "format_fit": "B-roll reel (social)",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/Dcqk2ODz-T1/",
+     "views": 7513716
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgHec85BUWp/",
+     "views": 24487
+    }
+   ]
+  },
+  {
+   "id": "day-in-the-life",
+   "name": "Day-in-the-Life Voiceover",
+   "one_line": "A calm vlog of your real day, with your voice telling a story or lesson over the top.",
+   "when": "Behind the scenes, routines, habit content, origin stories, soft product mentions and natural ad integrations.",
+   "look": {
+    "layout": "Handheld vlog clips: coffee, desk, walk, kitchen, kids, gym. Occasional talking-to-camera moment; mostly hands and spaces.",
+    "text": "Title hook top ('a realistic day in my life as a...'), then small word-by-word captions lower third, white, no box.",
+    "motion": "Cut every 1.5-3s, chronological morning to night. Smooth, no zooms; warm, natural colour.",
+    "audio": "Recorded voiceover throughout, low soft music bed underneath."
+   },
+   "mock": {
+    "bg": "Morning kitchen counter, hands pouring tea next to a laptop, warm window light",
+    "overlays": [
+     "Top: white text 'a realistic day in my life as a practitioner'",
+     "Small timestamp chip top-left '7:02am'",
+     "Lower third: white captions 'pairing supplements with breakfast as a habit stack'"
+    ]
+   },
+   "format_fit": "B-roll reel (social), voiceover",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/DQ4sbeoEZO4/",
+     "views": 1403056
+    },
+    {
+     "url": "https://www.instagram.com/reel/DU8n_9JCECn/",
+     "views": 411720
+    },
+    {
+     "url": "https://www.instagram.com/reel/DIxVD1Nv4yS/",
+     "views": 362464
+    },
+    {
+     "url": "https://www.instagram.com/reel/DaGpBUGxbAm/",
+     "views": 23942
+    }
+   ]
+  },
+  {
+   "id": "screen-walkthrough",
+   "name": "Screen Walkthrough",
+   "one_line": "You cut out in the bottom corner, pointing at an app or screen recording behind you, step by step.",
+   "when": "Tool tutorials, how to read your labs, app or tracker demos, step-by-step 'how I do X' series.",
+   "look": {
+    "layout": "Greenscreen: screen recording or screenshot fills the frame, creator cut out bottom third; opens and closes on full talking head.",
+    "text": "Big hook title top; numbered step labels ('Step 3') and arrows or circles pointing at UI; captions under the speaker.",
+    "motion": "Cut per step; zoom into the part of the screen being tapped; tap highlights.",
+    "audio": "Talking to camera, light music bed, click and pop sound effects."
+   },
+   "mock": {
+    "bg": "Phone app screen recording filling the frame, creator's head and shoulders cut out bottom-left",
+    "overlays": [
+     "Top: bold white title in black box 'How I track symptoms'",
+     "Middle: red circle and arrow on an app button",
+     "Right: pill label 'Step 2'",
+     "Bottom: white captions beside the cutout 'tap the plus button'"
+    ]
+   },
+   "format_fit": "Lo-fi",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/DfSW9qnx7Lr/",
+     "views": 419078
+    },
+    {
+     "url": "https://www.instagram.com/reel/DaF4c7-hN1t/",
+     "views": 295788
+    },
+    {
+     "url": "https://www.instagram.com/reel/DbBymp1yynV/",
+     "views": 37181
+    }
+   ]
+  },
+  {
+   "id": "show-and-tell-explainer",
+   "name": "Show-and-Tell Explainer",
+   "one_line": "A polished talking head that cuts away to a whiteboard, before/after or full-screen visual to explain each step.",
+   "when": "Frameworks, 'how to start your first protocol', numbers and breakdowns, series episodes that need a clear visual.",
+   "look": {
+    "layout": "Clean studio talking head (soft lamp, depth) alternating with full-screen cutaways: whiteboard drawing, before/after clip, diagram.",
+    "text": "Hook title top; short labels on cutaways (amounts, steps); clean small captions; series tag ('Episode 1').",
+    "motion": "Hard cuts between face and visual; two framings (wide/punch-in); quick before/after flip in the hook.",
+    "audio": "Clear mic voice, subtle music bed."
+   },
+   "mock": {
+    "bg": "Split sequence: woman at a warm-lit desk, next frame a whiteboard with a hand-drawn 3-part pie chart",
+    "overlays": [
+     "Top: white bold text 'How to start your first gut protocol'",
+     "Small tag top-left 'Episode 1'",
+     "Whiteboard frame: handwritten labels 'Test / Remove / Rebuild'",
+     "Bottom: small white captions"
+    ]
+   },
+   "format_fit": "Hi-fi",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/De1uaxvI4JJ/",
+     "views": 4876129
+    },
+    {
+     "url": "https://www.instagram.com/reel/Dd7RyaAxHDW/",
+     "views": 391871
+    }
+   ]
+  },
+  {
+   "id": "numbered-desk-yap",
+   "name": "Numbered Desk Yap",
+   "one_line": "You at your desk with a mic, talking through a numbered list, each point flashing up as a bold header.",
+   "when": "Tips lists, frameworks, 'my entire process in 60 seconds', mistakes lists. Authority and saves.",
+   "look": {
+    "layout": "Talking head mid-chest, seated in cosy office (warm lamps, shelves, plants), handheld or lav mic visible.",
+    "text": "Big hook top with a proof number ('0 to 350K'); bold number header per point ('#3 Out-care everyone'); animated word captions near mouth.",
+    "motion": "Jump cuts removing pauses; punch-in zoom on each new number; quick pace.",
+    "audio": "Direct-to-camera voice, faint lo-fi music, small pop on each header."
+   },
+   "mock": {
+    "bg": "Woman seated at a desk holding a small mic, warm table lamp and bookshelf behind, slight blur",
+    "overlays": [
+     "Top: white bold text 'My content strategy in 60 seconds' with small yellow highlight on '60 seconds'",
+     "Upper middle: large number badge '#2'",
+     "Middle: bold header 'Say what others won't'",
+     "Near chin: 2-3 word animated captions, one word highlighted yellow"
+    ]
+   },
+   "format_fit": "Hi-fi or Lo-fi",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/DWjpdsEEWSY/",
+     "views": 552745
+    },
+    {
+     "url": "https://www.instagram.com/reel/DeqeEZKuABl/",
+     "views": 269936
+    },
+    {
+     "url": "https://www.instagram.com/reel/DdkLwXBtaaq/",
+     "views": 116016
+    },
+    {
+     "url": "https://www.instagram.com/reel/DYW7thPR89D/",
+     "views": 97610
+    },
+    {
+     "url": "https://www.instagram.com/reel/DcrvlzRTp5s/",
+     "views": 24916
+    }
+   ]
+  },
+  {
+   "id": "proof-popup-yap",
+   "name": "Proof Pop-up Yap",
+   "one_line": "A talking head where screenshots, charts, photos and expert clips pop on screen to back up every claim.",
+   "when": "Myth-busting, contrarian takes, results and stats, reacting to an expert quote or study.",
+   "look": {
+    "layout": "Talking head in studio; pop-up cards (screenshots, charts, photo of an expert, clip) over the top or creator shrinks to a corner.",
+    "text": "Bold hook top; inner-thought side notes in small handwritten font; stickers and arrows; captions near mouth.",
+    "motion": "Something new every 1.5-3s; pop-in scale animations, zoom in/out, pointing at the visual.",
+    "audio": "Voice to camera, pop, click and whoosh sound effects on every pop-up."
+   },
+   "mock": {
+    "bg": "Woman in a red jacket in a softly lit studio, pointing up-left",
+    "overlays": [
+     "Top: bold white text 'It has nothing to do with your hook'",
+     "Upper-left: tilted screenshot card of a dropping graph with red arrow",
+     "Right side: small handwritten note 'trust me on this'",
+     "Lower third: white captions, key word yellow"
+    ]
+   },
+   "format_fit": "Showcase",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/Dgarn0JhGHq/",
+     "views": 100340
+    },
+    {
+     "url": "https://www.instagram.com/reel/DexD3TOvHCB/",
+     "views": 32711
+    },
+    {
+     "url": "https://www.instagram.com/reel/Dgc7x4YBEos/",
+     "views": 26775
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgNfDNzBOgc/",
+     "views": 19546
+    },
+    {
+     "url": "https://www.instagram.com/reel/De2Ru2wzHV7/",
+     "views": 15761
+    },
+    {
+     "url": "https://www.instagram.com/reel/DdZXfEvqMMp/",
+     "views": 6883
+    }
+   ]
+  },
+  {
+   "id": "get-ready-talk",
+   "name": "Get-Ready Talk",
+   "one_line": "You talk through a list while doing your skincare, makeup or coffee, like chatting with a friend.",
+   "when": "Habit lists, mindset shifts, 'the woman who... does this' lists, relatable everyday tips.",
+   "look": {
+    "layout": "Talking head at a vanity, bathroom mirror or kitchen, hands busy (serum, makeup brush, cup). Close, casual framing.",
+    "text": "Hook title top in clean white sans; small number labels per point; light captions lower third.",
+    "motion": "Jump cuts between points, the routine progresses as the list does; few effects.",
+    "audio": "Voice to camera, soft background music."
+   },
+   "mock": {
+    "bg": "Woman at a bathroom vanity applying serum, soft morning light, towels and skincare bottles",
+    "overlays": [
+     "Top: white text 'She does this and lives with total freedom'",
+     "Middle-right: small number chip '4/11'",
+     "Lower third: white captions 'she starts before she feels ready'"
+    ]
+   },
+   "format_fit": "Lo-fi",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/DgsuEPxO_Sg/",
+     "views": 148514
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgZZWPdoNd6/",
+     "views": 28621
+    }
+   ]
+  },
+  {
+   "id": "honest-story-yap",
+   "name": "Honest Story Yap",
+   "one_line": "A raw, sit-down story or confession straight to camera, with simple captions and minimal edits.",
+   "when": "Personal journeys, healing stories, goals said out loud, honest progress updates, series check-ins.",
+   "look": {
+    "layout": "Single talking head, home setting (couch, bedroom, desk), phone-selfie feel; may cut to an old clip as proof.",
+    "text": "Emotional hook top ('the scariest thing I've posted'); progress chip like 'Day 18'; simple white word-by-word captions.",
+    "motion": "Light jump cuts only; one take feel; maybe one cut to an earlier video for the payoff.",
+    "audio": "Natural voice, very low or no music."
+   },
+   "mock": {
+    "bg": "Woman on a couch at home, phone at eye level, natural daylight, slightly nervous smile",
+    "overlays": [
+     "Top: white text in black box 'the scariest thing I've ever posted'",
+     "Top-right: small chip 'Day 18'",
+     "Lower third: white word-by-word captions 'I'm going to say this out loud'"
+    ]
+   },
+   "format_fit": "Lo-fi",
+   "examples": [
+    {
+     "url": "https://www.instagram.com/reel/Dchs3WlJgO_/",
+     "views": 93823
+    },
+    {
+     "url": "https://www.instagram.com/reel/DZ6fzKVS_qp/",
+     "views": 63966
+    },
+    {
+     "url": "https://www.instagram.com/reel/Dee_frcPZhP/",
+     "views": 32466
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  "80727873-6e12-422b-bbba-fc421f0f6f07"
+ ]
+}

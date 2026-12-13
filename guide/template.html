@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fempreneur Reels guide</title>
+<meta name="claude:search" content="A tabbed guide to a reel-editing plugin for Claude: how to install and set it up, the steps from style board to storyboard, cut editor and render, a menu of editing styles drawn as phone mock-ups, the effects library with previews, the HyperFrames catalog and the B-roll ad format. Readers search, pick and copy ready-made requests to paste into Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f2f2ef);--muted:light-dark(#5e5e5a,#a9a9a3);--plane:light-dark(#d8d8d4,#2c2c2a);--soft:light-dark(#f1f1ee,#232321);--hair:light-dark(#dcdcd7,#3a3a37);--hi:#ffe600;--hi-ink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--hair);margin-top:28px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.tabs a{flex:none;text-decoration:none;padding:14px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;min-height:48px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+section[data-tab]{display:none}section[data-tab].on{display:block}
+code,.cmd{font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.cmd{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--hair);border-radius:10px;padding:10px 10px 10px 14px;margin:8px 0;max-width:720px}
+.cmd span{flex:1;overflow-x:auto;white-space:pre}
+button{font:600 14px "Hanken Grotesk",system-ui,sans-serif;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.steps{display:grid;gap:18px;counter-reset:s;margin-top:22px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--hair)}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--plane);display:grid;place-items:center;font-weight:800;font-size:18px}
+.step.key::before{background:var(--hi);color:var(--hi-ink)}
+.note{color:var(--muted);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.flow b{background:var(--soft);border:1px solid var(--hair);border-radius:999px;padding:8px 14px;font-weight:700}
+.flow i{align-self:center;font-style:normal;color:var(--muted)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);padding:28px 0;border-top:1px solid var(--hair);align-items:start}
+.stage img{width:100%;border-radius:12px;border:1px solid var(--hair);display:block}
+.stage .tag{display:inline-block;background:var(--hi);color:var(--hi-ink);font-weight:800;border-radius:6px;padding:2px 10px;margin-bottom:10px}
+.stage ul{padding-left:20px;margin:6px 0 12px}.stage li{margin:4px 0}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
+.bar input[type=search]{flex:1 1 240px;font:16px "Hanken Grotesk",sans-serif;padding:11px 14px;border-radius:10px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.chips button{flex:none;background:transparent;color:var(--ink);border-color:var(--hair);font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.fx{border:1px solid var(--hair);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.fx img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--plane)}
+.fx .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fx .k{font-size:13px;color:var(--muted)}
+.fx p{font-size:14px;margin:0}
+.fx .w{font-size:13px;color:var(--muted)}
+.fx .pick{margin-top:auto;align-self:flex-start}
+.fx .pick[aria-pressed=true]{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+.hf{border:1px solid var(--hair);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.hf .k{font-size:13px;color:var(--muted)}
+.hf p{font-size:14px;margin:0}
+.hf .row{display:flex;gap:8px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.hf .row a{font-weight:600;font-size:14px}
+.count{color:var(--muted);font-size:14px;margin:0 0 12px}
+.tray{position:sticky;bottom:0;background:var(--ink);color:var(--bg);border-radius:14px 14px 0 0;padding:12px 16px;display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.tray.on{display:flex}.tray div{flex:1;font:500 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.tray button{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+.tray button.ghost{background:transparent;color:var(--bg);border-color:var(--bg)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.st .ph{max-width:290px;width:100%}
+.st{display:flex;flex-direction:column;gap:10px}
+.st .meta{font-size:14px;color:var(--muted)}
+.st dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.st dt{font-weight:700}.st dd{margin:0;color:var(--muted)}
+.st .ex{font-size:14px}
+.fit{display:inline-block;background:var(--plane);border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px;color:var(--ink)}
+/* the phone mock-ups */
+.ph{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:6px solid #111;background:#c9b7a4;font-family:"Hanken Grotesk",sans-serif;container-type:inline-size}
+.ph .fig{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .o{position:absolute;left:6%;right:6%;text-align:center;color:#fff;font-weight:800;line-height:1.15;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+.ph .box{display:inline-block;background:#fff;color:#111;text-shadow:none;border-radius:8px;padding:.25em .5em}
+.ph .bk{display:inline-block;background:#111;color:#fff;text-shadow:none;border-radius:6px;padding:.25em .5em}
+.ph .t1{font-size:7.6cqi}.ph .t2{font-size:5.6cqi}.ph .t3{font-size:4.6cqi}
+.ph .li{display:block;margin:1.2cqi 0}
+.ph .y{background:var(--hi);color:#111;text-shadow:none;padding:0 .15em;border-radius:3px}
+.ph .chip{position:absolute;background:#fff;color:#111;font-weight:800;font-size:4.4cqi;border-radius:999px;padding:.3em .8em;text-shadow:none}
+.ph .lbl{font-size:3.4cqi;font-weight:600;opacity:.9}
+.ph .xs{display:inline-block;width:1em;height:1em;border-radius:3px;background:#e23b3b;color:#fff;font-size:.8em;line-height:1em;text-align:center;margin-right:.35em;vertical-align:-.1em}
+.ph .ck{background:#20a05a}
+.ph .shot{position:absolute;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.35);padding:3cqi;color:#111}
+.ph .shot i{display:block;height:2.2cqi;border-radius:2px;background:#d6d6d6;margin:1.6cqi 0}
+.ph .shot .g{height:18cqi;background:linear-gradient(170deg,transparent 45%,#e23b3b 46%,#e23b3b 50%,transparent 51%),#f4f4f4}
+.ph .cut{position:absolute;width:44%;bottom:0;left:-4%;height:42%;object-fit:cover;object-position:50% 20%;border-radius:0 40% 0 0}
+.ph .app{position:absolute;inset:0;background:#f4f2ee}
+.ph .app i{position:absolute;left:8%;right:8%;height:6cqi;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ph .ring{position:absolute;width:20cqi;height:20cqi;border:1.4cqi solid #e23b3b;border-radius:50%}
+.ph .wb{position:absolute;inset:0;background:#fbfbf8}
+.ph .pie{position:absolute;left:22%;top:30%;width:56cqi;height:56cqi;border-radius:50%;border:1cqi solid #222;background:conic-gradient(transparent 0 33%,#222 33% 33.6%,transparent 33.6% 66%,#222 66% 66.6%,transparent 66.6%)}
+.ph .hand{position:absolute;font:700 5cqi "Comic Sans MS","Marker Felt",cursive;color:#222;text-shadow:none}
+.ph .tint{position:absolute;inset:0}
+.ph .strip{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+.ph .strip div{background-size:cover}
+.ph .prog{position:absolute;top:2.5%;left:4%;right:4%;display:flex;gap:1%}
+.ph .prog i{flex:1;height:.8cqi;background:rgba(255,255,255,.5);border-radius:2px}.ph .prog i:first-child{background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.ads img{width:100%;border-radius:12px;display:block}
+@media(max-width:700px){.ads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+.rules div{border-top:3px solid var(--ink);padding-top:10px}
+.rules ul{padding-left:18px;margin:6px 0 0}.rules li{margin:3px 0;font-size:15px}
+footer{color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--hi);color:var(--hi-ink);font-weight:700;border-radius:999px;padding:10px 18px;display:none;z-index:10}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Fempreneur Reels</h1>
+<p class="lede">Your footage in, a finished reel out, in your own style, all inside Claude. This page walks you through setup, the steps of every video, and everything you can ask for by name.</p>
+</div></header>
+<nav><div class="tabs" role="tablist">
+<a href="#setup" data-t="setup">Set up</a><a href="#commands" data-t="commands">Commands</a><a href="#steps" data-t="steps">Start to finish</a><a href="#styles" data-t="styles">Styles</a><a href="#effects" data-t="effects">Effects</a><a href="#hyperframes" data-t="hyperframes">HyperFrames</a><a href="#ads" data-t="ads">B-roll Ads</a>
+</div></nav>
+
+<main>
+<section data-tab="setup" class="band"><div class="wrap">
+<h2>Set it up once</h2>
+<p class="lede">About 30 minutes, most of it waiting. You need the Claude desktop app with Claude Code (or Claude Code in a terminal), a Mac or Windows computer, and about 5 GB free.</p>
+<div class="steps">
+<div class="step"><div><h3>Open Claude Code</h3><p>In the Claude desktop app, open the <b>Code</b> tab and pick a folder to work in (your Desktop is fine). Or open a terminal and type <code>claude</code>.</p></div></div>
+<div class="step"><div><h3>Add the plugin's marketplace</h3><p>Paste this into the message box and press Enter:</p><div class="cmd"><span>/plugin marketplace add fempreneurcoach/fempreneurcoach-reelsediting</span><button class="ghost cp">Copy</button></div></div></div>
+<div class="step"><div><h3>Install the plugin</h3><div class="cmd"><span>/plugin install fempreneur-reels@fempreneur-reels</span><button class="ghost cp">Copy</button></div><p class="note">If Claude asks, choose to install it for your user. Then close Claude Code and open it again so the new commands load.</p></div></div>
+<div class="step key"><div><h3>Run setup</h3><div class="cmd"><span>/fempreneur-reels:setup</span><button class="ghost cp">Copy</button></div><p>It downloads the video tools, the speech-to-text model and the motion-graphics renderer into one folder (<code>fempreneur-reels</code> in your home folder). Say yes when it asks to run commands. The first time takes 10 to 20 minutes. It ends with <b>READY</b>.</p><p class="note">If a line says MISSING, Claude fixes it and runs setup again. You never install anything by hand.</p></div></div>
+<div class="step key"><div><h3>Design your style board</h3><div class="cmd"><span>/fempreneur-reels:style</span><button class="ghost cp">Copy</button></div><p>Give Claude your brand (a brand guide, your website, or your colours and fonts) and 2 or 3 reels you love. No brand yet? It asks four quick questions instead. It builds your style board: your fonts, your colours and what each one means, your own footage in each format, and three sample cards. Say what to change until it looks like you.</p><p class="note">Every storyboard, the cut editor, the effects picker and every video wears this style from now on. Change it any time with the same command.</p></div></div>
+<div class="step"><div><h3>Make your first video</h3><div class="cmd"><span>/fempreneur-reels:reels</span><button class="ghost cp">Copy</button></div><p>Then drag your clip into the window. Claude asks which format, or name it or a style right away, for example <code>/fempreneur-reels:reels Numbered Desk Yap</code>. The next tab shows every step after that.</p></div></div>
+</div>
+<p class="note" style="margin-top:20px">Everything you make lives in the <code>fempreneur-reels</code> folder in your home folder: <code>projects</code> for reels, <code>ads</code> for B-roll ads and b-roll reels, <code>style</code> for your style. Updating the plugin never touches it.</p>
+</div></section>
+
+<section data-tab="commands" class="band"><div class="wrap">
+<h2>Commands and what to say</h2>
+<p class="lede">Three commands do everything. After that, plain words work: name a format, a style or an effect and Claude uses it.</p>
+<div class="steps">
+<div class="step"><div><h3>Set up or check after an update</h3><div class="cmd"><span>/fempreneur-reels:setup</span><button class="ghost cp">Copy</button></div></div></div>
+<div class="step"><div><h3>Build or change your style board</h3><div class="cmd"><span>/fempreneur-reels:style</span><button class="ghost cp">Copy</button></div></div></div>
+<div class="step key"><div><h3>Make a video</h3><div class="cmd"><span>/fempreneur-reels:reels</span><button class="ghost cp">Copy</button></div><p>Add a format or style after it, then drag in your clip:</p>
+<div class="cmd"><span>/fempreneur-reels:reels hifi</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels lofi</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels showcase</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels b-roll reel</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels b-roll ad</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels pull reels from my Live</span><button class="ghost cp">Copy</button></div>
+<div class="cmd"><span>/fempreneur-reels:reels Symptom Checklist</span><button class="ghost cp">Copy</button></div></div></div>
+<div class="step"><div><h3>See every effect with previews</h3><div class="cmd"><span>/fempreneur-reels:reels effects</span><button class="ghost cp">Copy</button></div></div></div>
+</div>
+<h3 style="margin-top:26px">The formats</h3>
+<div class="rules">
+<div><h3>Hi-fi</h3><p class="note">Produced. Two framings of one take, full-screen data cards, type behind your head.</p></div>
+<div><h3>Lo-fi</h3><p class="note">Phone selfie. You never leave the frame; screenshots land on top of you or behind you; word-by-word captions.</p></div>
+<div><h3>Showcase</h3><p class="note">The show-off edit. A different effect on every beat, one recurring motif, dense sound.</p></div>
+<div><h3>B-roll reel (social)</h3><p class="note">Nobody talking to camera: text over your clips, a montage, or your voiceover with captions. Your fonts and colours.</p></div>
+<div><h3>B-roll Ad (paid)</h3><p class="note">A Meta ad with its own rules: one silent clip, white boxes, black text, hook to CTA. Never your brand colours.</p></div>
+<div><h3>Pull Reels</h3><p class="note">Hand over a long video and get a shortlist of the best moments, each made into a reel in the format you pick.</p></div>
+</div>
+<h3 style="margin-top:26px">Things to say along the way</h3>
+<ul>
+<li>"Show me the storyboard again" · "Open the cut editor" · "Go" (render)</li>
+<li>"Make 3 variations of this ad with different hooks"</li>
+<li>"Use my real screenshot on beat 4" (drag it in)</li>
+<li>"Update my style: warmer yellow, bigger captions"</li>
+</ul>
+</div></section>
+
+<section data-tab="steps" class="band"><div class="wrap">
+<h2>Every video, start to finish</h2>
+<p class="lede">The same five stops for every format. Nothing renders until you say go, and you can change anything along the way.</p>
+<div class="flow"><b>Style board</b><i>then</i><b>Format and clip</b><i>then</i><b>Storyboard</b><i>then</i><b>Cut editor</b><i>then</i><b>Render</b></div>
+<div class="stage"><img src="img/steps/style-board.jpg" alt="The style board: fonts, colours and what each means"><div><span class="tag">Once</span><h3>1. Style board</h3><p>Built when you run <code>/fempreneur-reels:style</code>. Check the fonts, the colours and what each colour means (emphasis, losses, gains, grounds), then the frames of your own footage in each format.</p><ul><li>Say what to change in plain words: "warmer yellow", "rounder font", "captions bigger".</li><li>When it looks like you, say so. Every page and video after this uses it.</li></ul></div></div>
+<div class="stage"><div class="ph" style="max-width:300px" id="mock-ask"></div><div><span class="tag">Every video</span><h3>2. Pick a format and hand over the clip</h3><p>Type <code>/fempreneur-reels:reels</code> and drag in your video. Name a format (Hi-fi, Lo-fi, Showcase, B-roll reel, B-roll Ad) or a style from the Styles tab, and any effects you picked from the Effects tab.</p><ul><li>A long video (a Live, a podcast, a webinar) works too: say "pull reels" and Claude finds the best moments and shows you a shortlist with frames.</li><li>Add notes in the same message: "open on the mom line", "keep it under 40 seconds".</li></ul></div></div>
+<div class="stage"><div class="ph" style="max-width:300px" id="mock-board"></div><div><span class="tag">Comment</span><h3>3. Storyboard</h3><p>Claude cuts the take, writes the beats and builds every effect, then stops and shows you a storyboard: each beat with real frames, the line you say, what moves and what you hear.</p><ul><li>Leave a comment on any beat ("make this word bigger", "use my real screenshot here").</li><li>Claude applies the notes and shows a new version. Repeat until it's right.</li></ul></div></div>
+<div class="stage"><img src="img/steps/cut-editor.jpg" alt="The cut editor: every word, the clips in order, a 9:16 preview"><div><span class="tag">Preview and change</span><h3>4. Cut editor</h3><p>Before anything renders, open the cut editor and watch the cut play the way it will run, in the 9:16 frame.</p><ul><li>Every word you said, with cut words struck through. Click a word to jump there; drag across words to cut or keep them.</li><li>Nudge where a clip starts or ends, play one alone, move it earlier or later, or remove it. Undo any time.</li><li>Press <b>Save cut</b>. Claude rebuilds the edit and the storyboard around the new cut.</li></ul></div></div>
+<div class="stage"><div class="ph" style="max-width:300px" id="mock-render"></div><div><span class="tag">After "go"</span><h3>5. Render</h3><p>Say "go". Claude renders the finished 1080x1920 video, checks it frame by frame (lip sync, nothing off screen, sound levels) and hands you the file.</p><ul><li>Want a change after you've watched it? Say it, and only that part is rebuilt.</li><li>Covers, captions for the post and a trial-reel version can be asked for in the same chat.</li></ul></div></div>
+</div></section>
+
+<section data-tab="styles" class="band"><div class="wrap">
+<h2>Styles you can ask for by name</h2>
+<p class="lede">Each one is drawn below as a phone mock-up. Pick one, press Copy, paste it into Claude and drag in your clip.</p>
+<p class="note">These are social styles. Paid ads are a separate format with their own rules: see the B-roll Ads tab.</p>
+<div class="styles" id="styles"></div>
+<p class="note" style="margin-top:20px">Mock-ups are drawings with a stand-in figure. Example links open the public reels each style was drawn from.</p>
+</div></section>
+
+<section data-tab="effects" class="band"><div class="wrap">
+<h2>Effects library</h2>
+<p class="lede">Hand-built motion graphics for Showcase, and full-screen data cards for Hi-fi. Every one comes out in your colours and fonts. Tap the ones you want; your request builds at the bottom.</p>
+<div class="bar"><input type="search" id="fq" placeholder="Search effects (receipt, comment, magazine...)" aria-label="Search effects"><div class="chips" id="fchips"></div></div>
+<p class="count" id="fcount"></p>
+<div class="grid" id="fgrid"></div>
+</div></section>
+
+<section data-tab="hyperframes" class="band"><div class="wrap">
+<h2>HyperFrames catalog</h2>
+<p class="lede">More than 400 open-source motion blocks and components: titles, captions, charts, transitions, 3D, cursors, app scenes. Watch any preview, tap the ones you want, and paste the request into Claude.</p>
+<div class="bar"><input type="search" id="hq" placeholder="Search HyperFrames (chat, chart, glitch, typewriter...)" aria-label="Search HyperFrames"><div class="chips" id="hchips"></div></div>
+<p class="count" id="hcount"></p>
+<div class="grid" id="hgrid"></div>
+<p class="note" style="margin-top:20px">Inside Claude, type <code>/fempreneur-reels:reels effects</code> to open the picker on your computer, where every preview plays as you hover. Catalog from HyperFrames by HeyGen (Apache-2.0).</p>
+</div></section>
+
+<section data-tab="ads" class="band"><div class="wrap">
+<h2>B-roll Ads</h2>
+<p class="lede">A paid Meta ad: one continuous clip of you doing something ordinary, silent, under screens of white boxes with black text. Script, storyboard, change, render, all in Claude.</p>
+<div class="ads">{{AD_IMGS}}</div>
+<div class="cmd"><span>/fempreneur-reels:reels b-roll ad for my Hashimoto's offer, CTA word LABS</span><button class="ghost cp">Copy</button></div>
+<p class="note">Then drag in one clip of 30 seconds or more, plus any proof (client texts, lab screenshots). Ask for 2 or 3 variations and Claude changes the hook and proof and keeps the middle.</p>
+<div class="rules">
+<div><h3>Frame</h3><ul><li>1080x1920, 24 to 30 seconds, silent</li><li>One continuous clip, two at most</li><li>Never slow motion, freeze frames or reverse</li><li>Your face in the top half, text under it</li></ul></div>
+<div><h3>Look</h3><ul><li>White rounded boxes, black text only</li><li>No brand colours, no strikethrough, no emoji</li><li>A heading and its list share one screen</li><li>Lab screenshots sit under the list they prove</li></ul></div>
+<div><h3>Order</h3><ul><li>Hook: condition, curiosity line, credentials</li><li>Symptoms, then what they've been told</li><li>What functional testing often finds</li><li>Proof, a bridge line, the CTA</li></ul></div>
+<div><h3>Words</h3><ul><li>About 3 words a second per screen</li><li>No em dashes, no hype, no medical promises</li><li>Never name a lab company</li><li>Claude checks every rule before the storyboard</li></ul></div>
+</div>
+<p class="note" style="margin-top:18px">The storyboard shows every screen over your real clip with a note box under each, and a rule check at the top. Press Copy notes for Claude and paste them back.</p>
+<img src="img/steps/ad-board.jpg" alt="The B-roll ad storyboard with notes under each screen" style="width:100%;border-radius:12px;border:1px solid var(--hair);margin-top:8px">
+</div></section>
+</main>
+<div class="band" style="padding-top:0"><div class="wrap"><div class="tray" id="tray"><div id="req"></div><button class="ghost" id="clear">Clear</button><button id="copyreq">Copy request</button></div></div></div>
+<footer class="band"><div class="wrap">Fempreneur Reels is built on Reel Kit by Justyn Berkovits (MIT). HyperFrames catalog by HeyGen (Apache-2.0).</div></footer>
+<div class="toast" id="toast">Copied</div>
+<script>
+const FX={{FX}};const HF={{HF}};const ST={{ST}};const HFG={{HFG}};
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',1600)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Select the text and copy it')}};
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(b)copy(b.parentElement.querySelector('span').textContent)});
+// tabs
+const tabs=[...document.querySelectorAll('.tabs a')];
+const show=()=>{const h=location.hash.slice(1);const t=tabs.some(a=>a.dataset.t===h)?h:'setup';
+tabs.forEach(a=>a.toggleAttribute('aria-current',a.dataset.t===t)&&a.setAttribute('aria-current','page'));
+document.querySelectorAll('section[data-tab]').forEach(s=>s.classList.toggle('on',s.dataset.tab===t));tray()};
+addEventListener('hashchange',()=>{show();scrollTo({top:document.querySelector('nav').offsetTop})});
+// picks
+let picks=[];try{picks=JSON.parse(localStorage.getItem('fr-picks')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('fr-picks',JSON.stringify(picks))}catch(e){}};
+const tray=()=>{const on=picks.length&&['effects','hyperframes'].includes((location.hash||'#setup').slice(1));$('#tray').classList.toggle('on',!!on);
+$('#req').textContent='/fempreneur-reels:reels showcase <drag your clip>, use these effects: '+picks.join(', ')};
+const toggle=(id,b)=>{picks=picks.includes(id)?picks.filter(x=>x!==id):[...picks,id];save();b.setAttribute('aria-pressed',picks.includes(id));b.textContent=picks.includes(id)?'Picked':'Pick';tray()};
+document.addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)toggle(b.dataset.id,b)});
+$('#clear').onclick=()=>{picks=[];save();document.querySelectorAll('.pick[aria-pressed=true]').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='Pick'});tray()};
+$('#copyreq').onclick=()=>copy($('#req').textContent);
+const pickBtn=id=>`<button class="ghost pick" data-id="${esc(id)}" aria-pressed="${picks.includes(id)}">${picks.includes(id)?'Picked':'Pick'}</button>`;
+// effects
+let fg='All';
+const fgroups=['All','Effects','Data cards'];
+const drawF=()=>{const q=$('#fq').value.toLowerCase();const list=FX.filter(f=>(fg==='All'||f.shelf===fg)&&(f.title+' '+f.what+' '+f.when+' '+f.id).toLowerCase().includes(q));
+$('#fcount').textContent=list.length+' of '+FX.length;
+$('#fgrid').innerHTML=list.map(f=>`<article class="fx"><img loading="lazy" src="${esc(f.img)}" alt=""><div class="b"><h3>${esc(f.title)}</h3><span class="k">${esc(f.shelf)} · ${esc(f.layer)}</span><p>${esc(f.what)}</p>${f.when?`<span class="w">Use it when: ${esc(f.when)}</span>`:''}${pickBtn(f.pick)}</div></article>`).join('')};
+$('#fchips').innerHTML=fgroups.map(g=>`<button data-g="${g}" aria-pressed="${g===fg}">${g}</button>`).join('');
+$('#fchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;fg=b.dataset.g;$('#fchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawF()};
+$('#fq').oninput=drawF;
+// hyperframes
+let hg='all';const PAGE=60;let hn=PAGE;
+const drawH=()=>{const q=$('#hq').value.toLowerCase();const list=HF.filter(h=>(hg==='all'||h.g===hg)&&(h.t+' '+h.d+' '+h.tags+' '+h.id).toLowerCase().includes(q));
+$('#hcount').textContent=list.length+' of '+HF.length;
+$('#hgrid').innerHTML=list.slice(0,hn).map(h=>`<article class="hf"><h3>${esc(h.t)}</h3><span class="k">${esc(HFG[h.g]||h.g)} · ${h.k==='block'?'block':'component'}${h.v?' · vertical':''}</span><p>${esc(h.d)}</p><div class="row">${pickBtn('hf:'+h.id)}${h.u?`<a href="${esc(h.u)}" target="_blank" rel="noopener">Watch preview</a>`:''}</div></article>`).join('')+(list.length>hn?`<button class="ghost" id="more" style="grid-column:1/-1;justify-self:center">Show ${Math.min(PAGE,list.length-hn)} more</button>`:'');
+const m=$('#more');if(m)m.onclick=()=>{hn+=PAGE;drawH()}};
+$('#hchips').innerHTML=[['all','All'],...Object.entries(HFG)].map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===hg}">${esc(v)}</button>`).join('');
+$('#hchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;hg=b.dataset.g;hn=PAGE;$('#hchips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawH()};
+$('#hq').oninput=()=>{hn=PAGE;drawH()};
+// phone mock-ups
+const fig='img/standin.jpg';
+const P=(bg,inner,extra='')=>`<div class="tint" style="background:${bg}"></div>${extra}${inner}`;
+const person=(pos='50% 40%',f='')=>`<img class="fig" src="${fig}" alt="" style="object-position:${pos};${f}">`;
+const M={
+'symptom-checklist':()=>person('50% 30%','filter:saturate(.8) brightness(1.08)')+`<div class="o" style="top:7%"><span class="box t2">Signs of high cortisol</span></div><div class="o t3" style="top:36%">${['waking at 2 to 4am','no hunger in the morning','jawline breakouts','bloated by 3pm','tired but wired','snapping at people you love','catching every cold','thinning hair'].map(x=>`<span class="li">${x}</span>`).join('')}</div><span class="chip" style="bottom:8%;left:50%;transform:translateX(-50%)">Comment RESET</span>`,
+'aesthetic-text-montage':()=>`<div class="strip">${['#f2c79b,#e7a46b','#9fc6c8,#5d9aa0','#f6e1c3,#d9b38a','#e7b7a0,#b9786a'].map(c=>`<div style="background:linear-gradient(160deg,${c})"></div>`).join('')}</div><div class="o t2" style="top:30%;font-weight:600;text-transform:lowercase">don't you want to know what i do?</div><div class="o t3" style="top:46%;font-weight:600">low cortisol<br>small circle<br>work from anywhere</div><div class="o lbl" style="bottom:5%;text-align:left">&#9835; a song you add in Instagram</div>`,
+'day-in-the-life':()=>P('linear-gradient(170deg,#f3dcc0,#c99c74)','',`<div style="position:absolute;left:12%;right:12%;top:52%;height:22%;background:#fff;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.2)"></div><div style="position:absolute;left:58%;top:40%;width:16%;height:16%;border-radius:0 0 30% 30%;background:#e9e2d8;border:.8cqi solid #fff"></div>`)+`<div class="o t2" style="top:8%">a realistic day in my life as a practitioner</div><span class="chip" style="top:20%;left:6%">7:02am</span><div class="o t2" style="bottom:12%"><span class="y">habit</span> stacking with breakfast</div>`,
+'screen-walkthrough':()=>`<div class="app">${[22,32,42,52,62].map(t=>`<i style="top:${t}%"></i>`).join('')}</div><div class="ring" style="top:39.5%;right:10%"></div><img class="cut" src="${fig}" alt=""><div class="o" style="top:6%"><span class="bk t2">How I track symptoms</span></div><span class="chip" style="top:30%;right:8%;background:#111;color:#fff">Step 2</span><div class="o t3" style="bottom:6%;left:42%;right:4%">tap the plus button</div>`,
+'show-and-tell-explainer':()=>`<div class="wb"></div><div class="pie"></div><span class="hand" style="top:36%;left:30%">Test</span><span class="hand" style="top:58%;left:26%">Remove</span><span class="hand" style="top:46%;left:58%">Rebuild</span><div class="o" style="top:8%;color:#111;text-shadow:none"><span class="t2">How to start your first gut protocol</span></div><span class="chip" style="top:2.5%;left:6%;background:#111;color:#fff">Episode 1</span><div class="o t3" style="bottom:9%;color:#111;text-shadow:none">three steps, in this order</div>`,
+'numbered-desk-yap':()=>person('50% 35%','filter:sepia(.25) saturate(1.1)')+`<div class="o t2" style="top:6%">My content plan in <span class="y">60 seconds</span></div><div class="o" style="top:21%"><span style="font-size:15cqi">#2</span></div><div class="o" style="top:34%"><span class="box t2">Say what others won't</span></div><div class="o t2" style="top:72%">nobody <span class="y">talks</span> about</div>`,
+'proof-popup-yap':()=>person('50% 35%','filter:saturate(1.15)')+`<div class="o t2" style="top:6%">It has nothing to do with your hook</div><div class="shot" style="top:20%;left:6%;width:52%;transform:rotate(-6deg)"><b style="font-size:4cqi">Reach, 90 days</b><div class="g"></div><i></i><i style="width:60%"></i></div><span class="hand" style="top:30%;right:6%;color:#fff;text-shadow:0 2px 4px #000">trust me on this</span><div class="o t2" style="top:74%">watch time is the <span class="y">signal</span></div>`,
+'get-ready-talk':()=>person('50% 30%','filter:hue-rotate(-10deg) brightness(1.05)')+`<div class="o t2" style="top:6%">She does this and lives with total freedom</div><span class="chip" style="top:42%;right:6%">4/11</span><div class="o t3" style="top:76%">she starts before she feels ready</div>`,
+'honest-story-yap':()=>person('50% 40%','filter:saturate(.7) brightness(.95)')+`<div class="o" style="top:7%"><span class="bk t2">the scariest thing I've posted</span></div><span class="chip" style="top:17%;right:6%">Day 18</span><div class="o t2" style="top:74%">I'm going to say this <span class="y">out loud</span></div>`,
+'broll-ad':()=>person('50% 26%')+`<div class="o" style="top:40%"><span class="box t3" style="font-weight:800">If you're dealing with</span>${['Exhausted after 8 hours','Hair in the shower drain','Weight that won\'t budge'].map(x=>`<span class="li"><span class="box t3" style="font-weight:600"><span class="xs">&#215;</span>${x}</span></span>`).join('')}</div>`
+};
+const ask=s=>s.id==='broll-ad'?'/fempreneur-reels:reels b-roll ad <drag your clip>':`/fempreneur-reels:reels ${s.name} <drag your clip>`;
+$('#styles').innerHTML=ST.map(s=>`<article class="st"><div class="ph">${(M[s.id]||(()=>person()))()}</div><h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.one_line)}</p><span class="meta">Made with <span class="fit">${esc(s.format_fit)}</span></span><dl><dt>Best for</dt><dd>${esc(s.when)}</dd><dt>Text</dt><dd>${esc(s.look.text)}</dd><dt>Pace</dt><dd>${esc(s.look.motion)}</dd><dt>Sound</dt><dd>${esc(s.look.audio)}</dd></dl><div class="cmd" style="margin:2px 0"><span>${esc(ask(s))}</span><button class="ghost cp">Copy</button></div>${s.examples.length?`<span class="ex">Examples: ${s.examples.map((e,i)=>`<a href="${esc(e.url)}" target="_blank" rel="noopener">${i+1}</a>`).join(' · ')}</span>`:''}</article>`).join('');
+$('#mock-ask').innerHTML=person('50% 40%')+`<div class="o" style="top:44%"><span class="box t3" style="font-weight:700;text-align:left;display:block;margin:0 4%">/fempreneur-reels:reels lofi<br><span style="font-weight:500">my-take.mov, open on the mom line</span></span></div>`;
+$('#mock-board').innerHTML=`<div class="tint" style="background:#f6f6f4"></div>${[0,1,2].map(i=>`<div style="position:absolute;left:6%;right:6%;top:${6+i*31}%;height:28%;background:#fff;border-radius:8px;border:1px solid #ddd;display:flex;gap:4%;padding:3%"><img src="${fig}" alt="" style="height:100%;aspect-ratio:9/16;object-fit:cover;border-radius:4px"><div style="font-size:3.6cqi;color:#222;line-height:1.3"><b>Beat ${i+1} · 0:0${i*4}</b><br>${['"I spent 3 months building a course."','"I sold exactly two copies."','"One of them was my mom."'][i]}<br><span style="color:#777">${['hook type behind the head','counter rolls to 2','word stamps: mom'][i]}</span>${i===1?'<div style="margin-top:4%;background:#ffe600;border-radius:6px;padding:3%;font-weight:700">Note: make the 2 bigger</div>':''}</div></div>`).join('')}`;
+$('#mock-render').innerHTML=person('50% 40%')+`<div class="o" style="top:40%;font-size:16cqi;letter-spacing:-.02em">two<br>copies</div><div class="prog"><i></i><i></i><i></i></div><div class="o t3" style="bottom:12%">I sold exactly <span class="y">two</span></div>`;
+show();drawF();drawH();
+}
+</script>
+</body></html>

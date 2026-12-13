@@ -26,7 +26,20 @@ change the cut yourself, then the render. Nothing renders until you say go.
 - **Hi-fi**: produced. Two framings of one take, full-screen data cards, type behind your head.
 - **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head.
 - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
+- **B-roll reel (social)**: nobody talking to camera. Text over your clips, a montage, or your voiceover with captions, in your style.
+- **B-roll Ad (paid)**: a Meta ad with its own rules. One silent clip, white boxes with black text, hook to CTA.
 - **Pull Reels**: hand it a long video (a Live, podcast or webinar) and get the best moments back as reels.
+
+## Styles by name
+
+Nine social styles can be asked for by name (Symptom Checklist, Numbered Desk Yap, Day-in-the-Life Voiceover and
+more): `skills/reels/modes/STYLES.md` lists them, and the guide draws each one.
+
+## The guide
+
+`guide/` is a tabbed page for creators: setup, commands, every step from style board to render, the styles drawn
+as phone mock-ups, the effects library, the HyperFrames catalog and B-roll Ads. Rebuild it with
+`python3 guide/build.py` after changing the kit.
 
 ## Your style on every page
 

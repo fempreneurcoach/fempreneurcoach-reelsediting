@@ -20,3 +20,10 @@ Steps:
 2. Every clip but the last gets `"length"` (seconds it plays) and `"start"` (where in the file); look at the clips'
    frames and pick the best seconds. Cut on movement, never mid-gesture; keep the order of a real day.
 3. Write the screens (hook first, readable in 1.5 seconds), `check`, `board`, wait for notes, change, `render`.
+
+## From photos
+Every shape above also works from still photos (jpg, png, webp): hand them to `adbroll.py new <slug> photos... --social`
+in order. Each photo holds 2.5s by default (set its `length`), the reel's length is the sum, and `focus_y` / `zoom`
+frame it like a clip. Photo-slideshow styles in `modes/STYLES.md` (editorial serif, magazine cover, bold and script
+story slides, notes-app list, cut-out collage) are made this way. The same photos can also become a carousel
+(`modes/CAROUSEL.md`): offer both when the creator hands over a set of photos.

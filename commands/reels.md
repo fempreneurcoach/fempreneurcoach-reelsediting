@@ -1,5 +1,5 @@
 ---
-description: "Edit a reel: pick a format (hi-fi, lo-fi, showcase, b-roll ad) or pull reels from a long video, storyboard first, then a finished video"
+description: "Edit a reel or make a carousel: pick a format (hi-fi, lo-fi, showcase, b-roll reel, carousel, b-roll ad) or pull reels from a long video; storyboard first, then the finished files"
 argument-hint: "[format] <clip> [notes, effects by name]"
 ---
 Use the reels skill to make a video.
@@ -12,6 +12,7 @@ What they wrote after the command: $ARGUMENTS
   - **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head; word-by-word captions.
   - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
   - **B-roll reel**: no talking to camera. Text over your clips, a montage, or your voiceover with captions.
+  - **Carousel**: a slide post for Instagram or LinkedIn in your fonts and colours. Storyboard with notes, then the slides as PNGs and a PDF.
   - **B-roll Ad**: a paid Meta ad. One silent clip of you, white boxes with black text: hook, symptoms, what they're told, what testing finds, proof, CTA.
   - **Pull Reels**: give it a long video (a Live, podcast or webinar) and get back the best moments as reels.
 - A style named (Symptom Checklist, Aesthetic Text Montage, Day-in-the-Life Voiceover, Screen Walkthrough,

@@ -85,7 +85,16 @@ def load(slug):
     return d, A
 
 
+PHOTO = (".jpg", ".jpeg", ".png", ".webp", ".heic")
+
+
+def is_photo(path):
+    return path.lower().endswith(PHOTO)
+
+
 def ffprobe_dur(path):
+    if is_photo(path):          # a still photo holds for as long as its "length" says
+        return 3600.0
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
                          capture_output=True, text=True).stdout.strip()
     return float(out or 0)
@@ -250,7 +259,10 @@ def base_filter(A, d, n_in=0):
     for i, c in enumerate(clips):
         src = os.path.join(d, c["src"])
         take = left if i == len(clips) - 1 else min(left, float(c.get("length", ffprobe_dur(src) - c.get("start", 0))))
-        ins += ["-ss", str(c.get("start", 0)), "-t", f"{take:.3f}", "-i", src]
+        if is_photo(src):
+            ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{take:.3f}", "-i", src]
+        else:
+            ins += ["-ss", str(c.get("start", 0)), "-t", f"{take:.3f}", "-i", src]
         fy = float(c.get("focus_y", 0.35))
         zoom = float(c.get("zoom", 1.0))
         parts.append(
@@ -299,7 +311,7 @@ def cmd_new(slug, *clips):
     os.makedirs(os.path.join(d, "assets"), exist_ok=True)
     A = json.loads(json.dumps(STARTER))
     A["clips"] = []
-    for c in clips[:2]:
+    for c in (clips if social else clips[:2]):
         c = os.path.abspath(os.path.expanduser(c))
         dst = os.path.join(d, "assets", os.path.basename(c))
         if not os.path.exists(dst):
@@ -315,10 +327,14 @@ def cmd_new(slug, *clips):
             {"type": "heading", "text": "The hook line", "box": True},
             {"type": "list", "mark": "dot", "items": ["Point one", "Point two", "Point three"]}]}]
         for c in A["clips"][:-1]:
-            c["length"] = 2.0
+            c["length"] = 2.5 if is_photo(c["src"]) else 2.0
+        if all(is_photo(c["src"]) for c in A["clips"]):     # a photo reel: each photo holds 2.5s
+            A["duration"] = max(5, round(2.5 * len(A["clips"]), 1))
+            A["screens"][0]["until"] = A["duration"]
     json.dump(A, open(os.path.join(d, "ad.json"), "w"), indent=2, ensure_ascii=False)
     for c in A["clips"]:
-        print(f"clip {c['src']}: {ffprobe_dur(os.path.join(d, c['src'])):.1f}s")
+        src = os.path.join(d, c["src"])
+        print(f"clip {c['src']}: " + ("photo" if is_photo(src) else f"{ffprobe_dur(src):.1f}s"))
     print(f"AD {d}/ad.json")
 
 
@@ -395,7 +411,8 @@ def cmd_check(slug):
 def frame_at(src, t, out, c):
     fy = float(c.get("focus_y", 0.35))
     zoom = float(c.get("zoom", 1.0))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", "-vf",
+    seek = [] if is_photo(src) else ["-ss", f"{t:.2f}"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *seek, "-i", src, "-frames:v", "1", "-vf",
                     f"scale={int(W * zoom)}:{int(H * zoom)}:force_original_aspect_ratio=increase,"
                     f"crop={W}:{H}:(iw-{W})/2:(ih-{H})*{fy:.3f}", out], check=True)
 

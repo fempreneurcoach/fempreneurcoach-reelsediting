@@ -27,6 +27,7 @@ change the cut yourself, then the render. Nothing renders until you say go.
 - **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head.
 - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.
 - **B-roll reel (social)**: nobody talking to camera. Text over your clips, a montage, or your voiceover with captions, in your style.
+- **Carousel**: slide posts for Instagram and LinkedIn in your style, from cover to CTA, with a storyboard to comment on. PNGs plus a PDF.
 - **B-roll Ad (paid)**: a Meta ad with its own rules. One silent clip, white boxes with black text, hook to CTA.
 - **Pull Reels**: hand it a long video (a Live, podcast or webinar) and get the best moments back as reels.
 

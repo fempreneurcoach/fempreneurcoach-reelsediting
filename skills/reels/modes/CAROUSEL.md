@@ -1,5 +1,9 @@
 # Carousels
 
+Where text sits so Instagram does not cover or crop it: `modes/SAFE.md`.
+
+The on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, and 4 to 12 words.
+
 A post of slides (Instagram, LinkedIn) in the creator's own style pack: their fonts, their colours, their handle. No
 video, no timeline. The same loop as every video: plan, storyboard with notes, then the finished files.
 

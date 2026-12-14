@@ -4,3 +4,5 @@ guide/img/real/
 # generated from guide/template.html by guide/build.py (it can carry client frames)
 guide/index.html
 __pycache__/
+guide/img/inspo/
+guide/inspo.json

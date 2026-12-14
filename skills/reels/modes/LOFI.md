@@ -1,5 +1,7 @@
 # Lo-fi: the selfie talking head
 
+The on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, and 4 to 12 words.
+
 For phone takes shot handheld (1080x1920, often already cut in the pauses by Edits or CapCut). The speaker never
 leaves the frame: the real thing lands on top of them or swaps in behind their head, captions light word by word,
 native-looking text boxes carry the hook and the CTA. Set `STYLE = "lofi"` in edit.py. Reference:
@@ -53,4 +55,4 @@ photos). Restraint is still the design: one thing on screen at a time, on its wo
 - Music: none by default, as in hi-fi.
 
 ## Safe zones
-Same as hi-fi: top 220, nothing below y 1470, sides 35, right 100 from y 1155.
+Same as hi-fi: top 220, nothing below y 1470, sides 35, right 100 from y 1155. Full rule: `modes/SAFE.md`.

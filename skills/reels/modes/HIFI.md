@@ -1,5 +1,7 @@
 # Hi-fi: the produced talking head
 
+The on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, and 4 to 12 words.
+
 For a sit-down take, ideally 4K and locked off. The video cuts between two framings of the one take, type lands
 behind the speaker's head, and full-screen motion-graphic cards carry the numbers. Set `STYLE = "hifi"` in edit.py.
 Reference: `examples/hifi/edit.py`.
@@ -104,4 +106,5 @@ or site from `style.json`.
 - Master -14 LUFS, -1.5 dBTP.
 
 ## Safe zones (Reels, TikTok, Shorts)
-Top 220, bottom 450 (nothing below y 1470), sides 35, right 100 from y 1155.
+Top 220, bottom 450 (nothing below y 1470), sides 35, right 100 from y 1155. The full rule, the grid crop and
+where the hook and captions sit: `modes/SAFE.md`.

@@ -280,23 +280,28 @@ def base_filter(A, d, n_in=0):
 
 STARTER = {
     "clips": [{"src": "", "start": 0.0, "focus_y": 0.35}],
-    "duration": 27,
+    "duration": 30,
     "screens": [
-        {"until": 5.5, "blocks": [
+        {"until": 3.0, "blocks": [
             {"type": "callout", "text": "CONDITION?"},
-            {"type": "heading", "text": "The curiosity hook goes here"},
-            {"type": "text", "text": "Name, credentials"}]},
+            {"type": "heading", "text": "The hook line"}]},
+        {"until": 7.0, "blocks": [
+            {"type": "text", "text": "Name, credentials"},
+            {"type": "text", "text": "One trust line: people helped, years, training"}]},
         {"until": 11.5, "blocks": [
             {"type": "heading", "text": "If you're dealing with"},
-            {"type": "list", "mark": "x", "items": ["Symptom one", "Symptom two", "Symptom three", "Symptom four"]}]},
-        {"until": 16.5, "blocks": [
-            {"type": "heading", "text": "And you've been told"},
-            {"type": "list", "mark": "x", "items": ["\"Your labs are normal\"", "\"It's just stress\""]}]},
-        {"until": 22.0, "blocks": [
-            {"type": "heading", "text": "What functional labs often find"},
-            {"type": "list", "mark": "check", "items": ["Finding one", "Finding two", "Finding three"]}]},
-        {"until": 27.0, "blocks": [
-            {"type": "heading", "text": "The bridge line"},
+            {"type": "list", "mark": "x", "items": ["Symptom one", "Symptom two", "Symptom three"]}]},
+        {"until": 16.0, "blocks": [
+            {"type": "heading", "text": "You've been told to"},
+            {"type": "list", "mark": "x", "items": ["What they're doing", "that isn't working"]}]},
+        {"until": 21.0, "blocks": [
+            {"type": "heading", "text": "Why standard care misses it"},
+            {"type": "list", "mark": "check", "items": ["What testing often finds", "Finding two"]}]},
+        {"until": 25.0, "blocks": [
+            {"type": "heading", "text": "What my clients say"},
+            {"type": "image", "src": "assets/client-win.jpg", "height": 420}]},
+        {"until": 30.0, "blocks": [
+            {"type": "text", "text": "This is fixable"},
             {"type": "cta", "text": "Comment WORD and I'll send you the details"}]},
     ],
 }
@@ -371,6 +376,18 @@ def problems(d, A):
         if have + 0.05 < dur:
             out.append(f"the clip has {have:.1f}s after its start, the ad needs {dur:.1f}s: add a second clip or "
                        "shorten (never slow it down, freeze or reverse it)")
+    if ad and A["screens"]:
+        sc = A["screens"]
+        kinds = lambda s: [b["type"] for b in s["blocks"]]
+        if "callout" not in kinds(sc[0]):
+            out.append("screen 1: the hook needs the callout (who it is for)")
+        if "image" not in kinds(sc[0]) and sc[0]["until"] > 4.05:
+            out.append(f"screen 1: the hook runs to {sc[0]['until']}s: land it in the first 3 to 4 seconds")
+        if "cta" not in kinds(sc[-1]):
+            out.append("the last screen needs the CTA")
+        if A.get("proof") != "none" and (len(sc) < 2 or "image" not in kinds(sc[-2]) + kinds(sc[-1])):
+            out.append("the screen before the CTA needs a client-win screenshot (an image block), "
+                       "or set \"proof\": \"none\" if there is none yet")
     if abs(A["screens"][-1]["until"] - dur) > 0.05:
         out.append(f"the last screen ends at {A['screens'][-1]['until']}s, the ad at {dur}s")
     for i, s in enumerate(A["screens"], 1):

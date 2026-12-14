@@ -1,5 +1,9 @@
 # Showcase: the edit that shows off
 
+Where text sits so Instagram does not cover or crop it: `modes/SAFE.md`.
+
+The on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, and 4 to 12 words.
+
 The third mode, next to hi-fi and lo-fi. Works on any footage, a 4K sit-down or a phone selfie: the footage only
 decides FRAMES and the cutout. Set `STYLE = "showcase"`. The build uses the lo-fi type system (word-by-word captions,
 text boxes, overlays, backdrops) plus `FX`: one hand-built motion graphic per beat, from `fx/LIBRARY.md` or new.

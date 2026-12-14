@@ -1,5 +1,9 @@
 # B-roll reels (social)
 
+Where text sits so Instagram does not cover or crop it: `modes/SAFE.md`.
+
+The on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, and 4 to 12 words.
+
 Reels with no one talking to camera: lifestyle or routine clips under on-screen text, a song added in Instagram, or
 the creator's own voiceover with captions. Same engine as B-roll Ads (`pipeline/adbroll.py`), in the creator's own
 look: `"look": "social"` uses their pack's fonts, white text with a soft shadow, a box only where a block asks for one
@@ -24,6 +28,6 @@ Steps:
 ## From photos
 Every shape above also works from still photos (jpg, png, webp): hand them to `adbroll.py new <slug> photos... --social`
 in order. Each photo holds 2.5s by default (set its `length`), the reel's length is the sum, and `focus_y` / `zoom`
-frame it like a clip. Photo-slideshow styles in `modes/STYLES.md` (editorial serif, magazine cover, bold and script
-story slides, notes-app list, cut-out collage) are made this way. The same photos can also become a carousel
-(`modes/CAROUSEL.md`): offer both when the creator hands over a set of photos.
+frame it like a clip. Any Carousel style in `modes/STYLES.md` (Editorial Serif Photos, Magazine Cover, Notes App
+List, and the rest) can also be made as a photo reel this way, with the same text treatment. Offer both a carousel
+(`modes/CAROUSEL.md`) and a photo reel when the creator hands over a set of photos.

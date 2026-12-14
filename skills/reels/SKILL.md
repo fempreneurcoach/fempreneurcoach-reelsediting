@@ -93,6 +93,10 @@ A paid ad, not a reel for the feed ("b-roll ad", "ad", "Meta ad", "text over b-r
 under screens of white boxes with black text. Follow `KIT/modes/ADS.md` with `KIT/pipeline/adbroll.py`; it has its own
 storyboard (`board`) and render, and none of the steps below apply. The creator's brand pack does not style ads.
 
+## The on-screen hook
+Every format's on-screen hook follows `modes/HOOKS.md`: curiosity (sometimes with a promise), a clue to the topic so the right viewer feels called out, 4 to 12 words. Write 3 options and show them on the storyboard.
+Everything that must be read stays inside Instagram's safe zones (`modes/SAFE.md`): between y 220 and y 1470, clear of the right-hand buttons below y 1155, and the cover's hook inside the 3:4 grid crop.
+
 ## Carousels
 A slide post, not a video ("carousel", "slides", "a post for LinkedIn"): follow `KIT/modes/CAROUSEL.md` with
 `KIT/pipeline/carousel.py`. It wears the creator's style pack, has its own storyboard (`board`) and render (PNGs plus a

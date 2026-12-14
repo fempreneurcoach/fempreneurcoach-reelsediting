@@ -52,6 +52,15 @@ def main():
     groups = {g["id"]: g["label"] for g in cat["groups"]}
     st = json.load(open(os.path.join(HERE, "styles.json")))["styles"]
     # real client frames live only in the private, git-ignored real.json and img/real/ (never in the public repo)
+    # inspo thumbnails and creator handles: private, git-ignored inspo.json and img/inspo/ (shown with a link back)
+    ip = os.path.join(HERE, "inspo.json")
+    insp = json.load(open(ip)) if os.path.exists(ip) else {}
+    for s in st:
+        for e in s.get("examples", []):
+            m = re.search(r"/(?:reels?|p)/([^/]+)", e["url"])
+            i = insp.get(m.group(1)) if m else None
+            if i and os.path.exists(os.path.join(HERE, i["img"])):
+                e["img"], e["handle"] = i["img"], i["handle"]
     rp = os.path.join(HERE, "real.json")
     real = json.load(open(rp)) if os.path.exists(rp) else {}
     for s in st:

@@ -6,7 +6,7 @@ HyperFrames, B-roll Ads). Data comes from the kit itself, so the guide never dri
   - styles: guide/styles.json (the same names as skills/reels/modes/STYLES.md)
 Run: python3 guide/build.py
 """
-import json
+import sys, json
 import os
 import re
 
@@ -33,6 +33,7 @@ def js(x):
 
 
 def main():
+    pub = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--public" else None
     def vid(rel):
         return rel if os.path.exists(os.path.join(HERE, rel)) else ""
     fx = []
@@ -59,27 +60,39 @@ def main():
         for e in s.get("examples", []):
             m = re.search(r"/(?:reels?|p)/([^/]+)", e["url"])
             i = insp.get(m.group(1)) if m else None
-            if i and os.path.exists(os.path.join(HERE, i["img"])):
+            if i and pub:
+                e["handle"] = i["handle"]
+            elif i and os.path.exists(os.path.join(HERE, i["img"])):
                 e["img"], e["handle"] = i["img"], i["handle"]
                 e["frames"] = [f"img/inspo/frames/{m.group(1)}-{k}.jpg" for k in range(1, 7)
                                if os.path.exists(os.path.join(HERE, f"img/inspo/frames/{m.group(1)}-{k}.jpg"))]
     rp = os.path.join(HERE, "real.json")
-    real = json.load(open(rp)) if os.path.exists(rp) else {}
+    real = json.load(open(rp)) if os.path.exists(rp) and not pub else {}
     for s in st:
         s["real"] = [r for r in real.get(s["id"], []) if os.path.exists(os.path.join(HERE, r["src"]))]
     ads = "".join(f'<img src="img/steps/ad-screen{i}.jpg" alt="B-roll ad screen {i}">' for i in (1, 2, 4, 5))
     page = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     def step(m):
         name = m.group(1)
-        for rel in (f"img/real/steps/{name}.jpg", f"img/steps/{name}.jpg"):
+        for rel in ((f"img/steps/{name}.jpg",) if pub else (f"img/real/steps/{name}.jpg", f"img/steps/{name}.jpg")):
             if os.path.exists(os.path.join(HERE, rel)):
                 return rel
         return "img/standin.jpg"
     page = re.sub(r"\{\{STEP:([a-z-]+)\}\}", step, page)
     page = (page.replace("{{FX}}", js(fx)).replace("{{HF}}", js(hf)).replace("{{ST}}", js(st))
             .replace("{{HFG}}", js(groups)).replace("{{AD_IMGS}}", ads))
-    open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
-    print(f"GUIDE {os.path.join(HERE, 'index.html')}  ({len(fx)} effects, {len(hf)} HyperFrames, {len(st)} styles)")
+    if pub:
+        # public landing page: no client photos, no creators' frames (inspo stays a credited link)
+        import shutil
+        shutil.rmtree(pub, ignore_errors=True); os.makedirs(os.path.join(pub, "img"))
+        for d in ("cards", "fx", "steps"):
+            shutil.copytree(os.path.join(HERE, "img", d), os.path.join(pub, "img", d))
+        shutil.copy(os.path.join(HERE, "img", "standin.jpg"), os.path.join(pub, "img"))
+        open(os.path.join(pub, ".nojekyll"), "w").close()
+        assert "img/real/" not in page and "img/inspo/" not in page
+    out = os.path.join(pub or HERE, "index.html")
+    open(out, "w", encoding="utf-8").write(page)
+    print(f"GUIDE {out}  ({len(fx)} effects, {len(hf)} HyperFrames, {len(st)} styles)")
 
 
 if __name__ == "__main__":

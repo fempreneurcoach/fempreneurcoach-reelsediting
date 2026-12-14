@@ -55,7 +55,7 @@ hand-built effects, the data cards and the HyperFrames catalog, with previews. T
 
 Everything you make, and your style, lives in `~/fempreneur-reels/`. Updates never touch it.
 
-## Credits
+## License
 
-Built on [Reel Kit](https://github.com/justynberk/reel-kit) by Justyn Berkovits (MIT). See
-`THIRD-PARTY-NOTICES.md`.
+Copyright (c) 2026 fempreneurcoach. All rights reserved: see `LICENSE`. Third-party components and their
+licenses: `THIRD-PARTY-NOTICES.md`.

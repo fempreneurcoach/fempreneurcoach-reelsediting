@@ -112,8 +112,14 @@ Show it:
 - With Claude artifacts: publish `board/index.html` with every file listed in `board/files.json` (icon "palette").
 - Otherwise: run `PY KIT/storyboard/serve.py <style dir>/board` in the background and send them the address.
 
-Ask: "Does this look like you?" Apply what they say to `style.json` and `STYLE.md`, rerun `style.py` and
-`board.py`, show it again. When they say yes, the first video starts.
+The board ends with a notes box per section, an "I approve this style" tick and a "Copy notes for Claude"
+button. Ask them to comment on anything that isn't them, tick approve when it is, and paste the notes back.
+Apply each note to `style.json` and `STYLE.md`, rerun `style.py` and `board.py`, show it again. Repeat until the
+pasted notes say APPROVED (or they say yes in chat). No reel, carousel or ad is edited before that.
+
+When approved, the next step is designing their first reel, not editing it: ask which format (talking head,
+b-roll, b-roll ad, carousel), then which style inside it (for a talking head: a named style from the guide by
+vibe, or plain hi-fi, lo-fi or showcase). Only then take the clip.
 
 ## Changing it later
 "Update my style" runs steps 4 and 5 again on the current pack. Projects keep the copy they were made with

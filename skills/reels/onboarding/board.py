@@ -266,6 +266,13 @@ figcaption b {{ color: var(--ink); font-weight: 600; }}
 .note {{ margin-top: -8px; margin-bottom: 20px; font-size: 15px; color: var(--muted); }}
 footer {{ padding-top: 32px; font-size: 16px; line-height: 1.55; max-width: 62ch; }}
 @media (max-width: 560px) {{ .spec {{ grid-template-columns: 1fr; gap: 6px; }} }}
+.fb {{ display: grid; gap: 14px; }}
+.fb label {{ display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }}
+.fb textarea {{ width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 12px; font-family: inherit; font-size: 15px; line-height: 1.45; color: var(--ink); background: var(--sheet); border: 1px solid var(--hair); border-radius: 6px; resize: vertical; }}
+.ok {{ display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 600; }}
+.ok input {{ width: 20px; height: 20px; }}
+.cp {{ justify-self: start; padding: 12px 18px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--sheet); background: var(--ink); border: 0; border-radius: 6px; cursor: pointer; }}
+.cpn {{ font-size: 14px; color: var(--muted); }}
 </style>
 </head>
 <body>
@@ -294,8 +301,42 @@ footer {{ padding-top: 32px; font-size: 16px; line-height: 1.55; max-width: 62ch
       <figure><img src="img/showcase.jpg" alt="Showcase emphatic word" /><figcaption><b>Showcase</b> show-off: a big word lands with a {html.escape(land)}; transitions {html.escape(", ".join(M.get("showcase", {}).get("transitions", [])))}</figcaption></figure>
     </div>
   </section>
-{cards_section}  <footer>Anything here can change: fonts, colours, captions, pace. Say what feels off and the board comes back with it fixed.</footer>
+{cards_section}  <section>
+    <h2>Your notes</h2>
+    <p class="note">Leave a comment on anything that doesn't feel like you, tick approve when it does, then copy your notes into Claude. Nothing gets edited until this board is approved.</p>
+    <div class="fb">
+      <div><label for="n-type">Type</label><textarea id="n-type" data-k="Type" placeholder="e.g. the headline font feels too serious"></textarea></div>
+      <div><label for="n-colour">Colour</label><textarea id="n-colour" data-k="Colour" placeholder="e.g. less pink, more of the sage"></textarea></div>
+      <div><label for="n-modes">Hi-fi, lo-fi and showcase</label><textarea id="n-modes" data-k="Modes" placeholder="e.g. captions smaller on lo-fi"></textarea></div>
+      <div><label for="n-cards">Cards</label><textarea id="n-cards" data-k="Cards" placeholder="e.g. rounder corners"></textarea></div>
+      <div><label for="n-other">Anything else</label><textarea id="n-other" data-k="Other"></textarea></div>
+      <label class="ok"><input type="checkbox" id="approve" /> I approve this style</label>
+      <button class="cp" id="copy" type="button">Copy notes for Claude</button>
+      <span class="cpn" id="cpn" aria-live="polite"></span>
+    </div>
+  </section>
+  <footer>Anything here can change: fonts, colours, captions, pace. Say what feels off and the board comes back with it fixed.</footer>
 </main>
+<script>
+(() => {{
+  const KEY = "fr-board-notes";
+  const boxes = [...document.querySelectorAll(".fb textarea")], ok = document.getElementById("approve");
+  let saved = {{}};
+  try {{ saved = JSON.parse(localStorage.getItem(KEY) || "{{}}"); }} catch (e) {{}}
+  boxes.forEach(b => {{ b.value = saved[b.id] || ""; }}); ok.checked = !!saved.approve;
+  const save = () => {{ const o = {{ approve: ok.checked }}; boxes.forEach(b => o[b.id] = b.value); try {{ localStorage.setItem(KEY, JSON.stringify(o)); }} catch (e) {{}} }};
+  boxes.forEach(b => b.addEventListener("input", save)); ok.addEventListener("change", save);
+  document.getElementById("copy").addEventListener("click", async () => {{
+    const lines = ["Style board notes:"];
+    boxes.forEach(b => {{ if (b.value.trim()) lines.push("- " + b.dataset.k + ": " + b.value.trim()); }});
+    if (lines.length === 1) lines.push("- no changes");
+    lines.push(ok.checked ? "APPROVED: this style is me. Next, help me design my first reel." : "Not approved yet: fix these and show me the board again.");
+    const text = lines.join("\\n"), msg = document.getElementById("cpn");
+    try {{ await navigator.clipboard.writeText(text); msg.textContent = "Copied. Paste it into Claude."; }}
+    catch (e) {{ const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); msg.textContent = "Copied. Paste it into Claude."; }}
+  }});
+}})();
+</script>
 </body>
 </html>
 '''

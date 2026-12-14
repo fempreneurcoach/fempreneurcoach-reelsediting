@@ -11,5 +11,10 @@ Use the reels skill to work on the creator's style pack.
 
 Anything they wrote after the command: $ARGUMENTS
 
-When they approve the board, say in one line that their style is saved and every video from now on uses it, then
-ask what they want to edit first (`/fempreneur-reels:reels` shows every format).
+The board has a notes box per section and an approve tick; they paste their notes back with "Copy notes for
+Claude". Apply the notes and show the board again until it comes back APPROVED.
+
+When they approve, say in one line that their style is saved and every video from now on uses it. Then design the
+first reel with them before any editing: which format (talking head, b-roll, b-roll ad, carousel), then which style
+inside it (for a talking head: a named style from the guide's Styles tab by vibe, or plain hi-fi, lo-fi or
+showcase). Only then ask for the clip and run `/fempreneur-reels:reels`.

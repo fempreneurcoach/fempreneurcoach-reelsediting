@@ -6,8 +6,20 @@ Use the reels skill to make a video.
 
 What they wrote after the command: $ARGUMENTS
 
+**Design always comes first.** The order is fixed:
+1. **Their design.** No approved style yet (`$FEMPRENEUR_REELS_HOME/style/style.json` missing, default home
+   `~/fempreneur-reels`): do not take a clip or a format. Say in one line that we design their look first, then run
+   the style onboarding (brand, 2 or 3 reels they love, the style board they comment on and approve), exactly as
+   `/fempreneur-reels:style` does. Only an approved board unlocks step 2.
+2. **Design this reel: pick the format and the style.** Format first (the list below), then the style inside it:
+   for a talking head, offer the named talking-head styles by vibe (Simple, Elegant, Bold, Bright & playful) from
+   the skill's `modes/STYLES.md`, plus plain hi-fi, lo-fi or showcase; for b-roll, b-roll ads and carousels, that
+   shelf's styles. Point them to the guide's Styles tab to see each one. A style they already named skips the ask.
+3. **Then the edit:** clip in, storyboard with comments, cut editor, render.
+
 - A format named in it (hi-fi, lo-fi, showcase, b-roll ad, or a word the skill's Modes section accepts for one): use it, don't ask.
-- No format named: ask in one short message, with one line each, and wait:
+- No format named (and the design is approved): ask in one short message, with one line each, and wait:
+  - **Talking head, a named style**: one of the talking-head styles (by vibe), each with its own hook spot and captions.
   - **Hi-fi**: produced. Two framings of one take, full-screen data cards, type behind your head.
   - **Lo-fi**: phone selfie. You never leave the frame; real screenshots land on top of you or behind your head; word-by-word captions.
   - **Showcase**: the show-off edit. A different hand-built effect on every beat, one recurring motif, dense sound.

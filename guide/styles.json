@@ -7,9 +7,9 @@
    "one_line": "You talk to camera and a screenshot of the app or page pops up under your face.",
    "when": "Tool tips, a new feature, how you set something up.",
    "look": {
-    "text": "Title top 12-22%: bold rounded sans, 2 lines, sentence case, filled with a light-blue to lilac gradient; under it a 2-line italic white sans subtitle at about a third of the title size.",
-    "captions": "One key word at a time, ALL CAPS, bold sans, warm yellow (#F2D16B), about 6% of frame height, centred at chest height (about 60% down), no box, soft dark shadow. Only the key words get a caption, not every word.",
-    "motion": "Cut every 2-3 seconds; a white rounded screenshot card (app menu, settings) pops in under your chin when you name it, with a small scale-up.",
+    "text": "Hook at the top, 15-25% down: a 2-line bold rounded sans title in a light-blue to lilac gradient fill, with *asterisks* around the playful word, typed on letter by letter in the first second. A smaller 2-line italic white sans subtitle types on under it right after. Title and subtitle stay up only for the opening 2 seconds.",
+    "captions": "One word at a time, bold sans, title case or lowercase, warm yellow (#F2D16B), about 4% of frame height, set ABOVE the content at about 15-18% down once the hook clears (during the hook it sits at chest height, about 60%). No box, soft dark shadow. Every spoken word gets a caption.",
+    "motion": "Opens on you to camera with a white app-menu card popped under your chin. From about 20% in, the frame becomes full-height phone screen recordings (white app screens, menus, share sheets) cut in step by step while you stay in the background; a hand-drawn white arrow and circle point at the button you name. Cuts every 2-3 seconds.",
     "audio": "Your voice; a soft pop when a card lands."
    },
    "format_fit": "Lo-fi",
@@ -24,12 +24,12 @@
    "id": "giant-word-yap",
    "name": "Giant Pink Stack",
    "shelf": "Talking head",
-   "one_line": "A handwritten title on top and three huge pink words stacked over your chest.",
+   "one_line": "A handwritten title types on at the top, three huge pink words stack over your chest, then the reel becomes a screen walkthrough of your editing app.",
    "when": "A punchy how-to where the topic is a 2-3 word command.",
    "look": {
-    "text": "Top: white handwritten marker title on 2 lines with small yellow doodle sparks. Middle: 2-3 words, ALL CAPS, heavy rounded sans, blush pink (#F7C9C3), stacked one word per line, each about 70% of the frame wide, over your chest, no outline.",
-    "captions": "During the hook the pink stack is the caption. After it: small white bold sans words, one at a time, centred lower third.",
-    "motion": "Stack holds for the first 2-3 seconds, then normal jump cuts every 2-4 seconds.",
+    "text": "Hook in two layers. Top, 20-25% down: white handwritten marker title, 2 lines, left-aligned, typed on with a block cursor, small yellow doodle sparks top right. Middle, 50-70% down: 2-3 words, ALL CAPS, heavy rounded sans, blush pink (#F7C9C3), one word per line, each about 50% of frame width, also typed on with a white block cursor. Later section labels reuse the heavy caps as a numbered step ('7.' style) in white over the screen recording.",
+    "captions": "One word at a time, lowercase, bold rounded sans, white with a soft shadow, about 4% of frame height, centred at about 75% down, no box. They stay in the same spot over the screen recordings too.",
+    "motion": "First 2 seconds on you. Then full-frame desktop screen recordings of an editing timeline and the phone preview inside it, zoomed in on whatever you are explaining, with big graphic stickers (a giant outlined icon, vertical stacked word) dropped over the preview. Cuts every 2-3 seconds, back to you between steps.",
     "audio": "Your voice, holding a mic."
    },
    "format_fit": "Lo-fi",
@@ -47,9 +47,9 @@
    "one_line": "A series talking head: a script 'Episode 3' tag, a serif title and a tiny subtitle.",
    "when": "A recurring series people can binge: tips, myths, client questions.",
    "look": {
-    "text": "Script 'Episode N' tag, small, tilted about -10°, tucked at the top-left of the title. Title: thin condensed serif, cream-white, 2 lines, top 10-25%. Subtitle: tiny spaced lowercase sans under it.",
-    "captions": "One word at a time, lowercase, white serif, small (about 4% of frame height), placed beside your face at shoulder height, left of centre, no box, no shadow.",
-    "motion": "One take with jump cuts every 3-4 seconds; no zooms.",
+    "text": "Hook at the top, 15-25% down: 2-line condensed thin serif title, cream-white, sentence case, centred, no box. A small white handwritten line slides in under it on the second beat (who it is for). Section titles later reuse the same thin serif, 2 lines, same spot.",
+    "captions": "One word at a time, lowercase, small white serif (about 3% of frame height), off to the side at about 50% down, level with your mouth, no box, soft shadow.",
+    "motion": "You to camera, mid-shot, steady. Small reaction GIFs pop in top centre, and full-height phone screen recordings (search, sticker picker) cut in as you name each step. Cuts every 2-4 seconds.",
     "audio": "Your voice, a clip-on or handheld mic in shot."
    },
    "format_fit": "Lo-fi",
@@ -64,12 +64,12 @@
    "id": "show-and-tell-explainer",
    "name": "Cream Serif Title",
    "shelf": "Talking head",
-   "one_line": "A calm talking head with a cream serif title on top and tiny words at your mouth.",
+   "one_line": "A thin serif title at the top, tiny italic word captions, and cutaways to you writing it out on a whiteboard.",
    "when": "Money, finance and how-to topics said calmly.",
    "look": {
-    "text": "Title: condensed cream serif (#F3E6CF), 2 lines, centred, top 12-24%; nothing else on screen.",
-    "captions": "One word at a time, lowercase, small white serif (about 4% of frame height) right at mouth/chin height, slightly right of centre, no box.",
-    "motion": "Jump cuts every 3-5 seconds, no zooms.",
+    "text": "Hook at the top, 15-25% down: 2-line condensed serif title, cream-white (#F3E6CF), sentence case, centred, no box. Each step later replaces it in the same spot as a numbered serif line ('1. ...').",
+    "captions": "One word at a time, small white italic sans (about 2.5% of frame height), centred at about 55% down, light shadow, no box. Numbers and money figures are captioned as written.",
+    "motion": "Opens on you to camera. From about a third in, cutaways to a whiteboard where you write the numbers by hand, filmed from the side; the captions keep running over it. Cuts every 3-5 seconds.",
     "audio": "Your voice; earphone mic is fine."
    },
    "format_fit": "Lo-fi",
@@ -87,9 +87,9 @@
    "one_line": "A big yellow title with a small handwritten line above it, warm lamp-lit room.",
    "when": "Beginner-friendly how-tos: 'how I edit', 'how I plan'.",
    "look": {
-    "text": "Kicker: small spaced handwritten line in yellow above the title. Title: bold rounded sans, Title Case, warm yellow (#F4D35E), 2 lines, top 15-30%.",
-    "captions": "One word at a time, white bold sans, medium (about 5% of frame height), lower third, no box, soft shadow.",
-    "motion": "Jump cuts every 2-4 seconds; a slight punch-in on the hook.",
+    "text": "Hook at the top, 15-30% down: a small spaced handwritten kicker in yellow (who it is for), then a 2-line bold rounded sans title in Title Case, warm yellow (#F4D35E), soft shadow. Holds about 2 seconds, then the top is empty.",
+    "captions": "One word at a time, lowercase, small white serif (about 3% of frame height), at about 55% down to the right of your mouth, no box, soft shadow.",
+    "motion": "One steady seated shot on the sofa, jump cuts every 2-4 seconds. A white rounded phone settings card (a list with a tick) pops over your face when you name the setting.",
     "audio": "Your voice holding a mic."
    },
    "format_fit": "Lo-fi",
@@ -127,9 +127,9 @@
    "one_line": "You hold your laptop up to the camera and the headline is on its screen.",
    "when": "Lists people save: ideas, prompts, things to talk about.",
    "look": {
-    "text": "The headline lives on the laptop screen: ALL CAPS condensed bold sans, first line white, last line big red (#E8282B), black background.",
-    "captions": "One word at a time, tiny lowercase white serif at your chin, no box.",
-    "motion": "One take; laptop held for the hook, then you talk with jump cuts.",
+    "text": "Hook lives ON a laptop screen held in the bottom third (55-80% down): black screen, ALL CAPS condensed bold sans, first lines white, last line huge red (#E8282B). Each point later becomes a new laptop slide in the same look: a red '#N', short white heading with one red word, a tiny italic red line, and at the end a 4-column red-bordered table.",
+    "captions": "One word at a time, lowercase, small white handwritten-style font (about 3% of frame height), at about 45% down just above the laptop, no box, soft shadow.",
+    "motion": "One steady shot of you holding the laptop to camera; the laptop slides change on each point like a deck. Jump cuts every 2-4 seconds.",
     "audio": "Your voice, clip-on mic."
    },
    "format_fit": "Lo-fi",
@@ -147,9 +147,9 @@
    "one_line": "You talk while payment notifications pop up around your face.",
    "when": "Income results, client wins, 'how I made X'.",
    "look": {
-    "text": "Title: gold serif (#E9C46A), 2 lines, top, with the money figure in italic serif; under it a handwritten subtitle in parentheses, cream.",
-    "captions": "No word captions in the hook; then white serif words at mouth height. The pop-ups carry the numbers.",
-    "motion": "Payment cards (white, green '+$1,500.00', small blue 'Details') pop in one by one in a 2x2 cluster around your chin, each with a tiny bounce.",
+    "text": "Hook at the top, 20-30% down: a 2-line serif title in gold (#E9C46A), typed on with a cursor, with the money figure in italic serif. Under it a handwritten line in parentheses, cream. Later section titles are small spaced handwritten lines with one word in quotes, then a bigger 2-line white serif statement.",
+    "captions": "One word at a time, lowercase, white serif (about 3.5% of frame height), at about 45-65% down, beside your mouth or on your shoulder, moving with you, no box, soft shadow.",
+    "motion": "Seated mug-and-mic yap, jump cuts every 2-3 seconds. Payment cards pop in round your chin on the money line; a phone mockup of an example reel pops top left with a white hand-drawn circle around its label.",
     "audio": "Your voice; a cash or ping sound on each card."
    },
    "format_fit": "Showcase",
@@ -167,9 +167,9 @@
    "one_line": "A thin serif title with a handwritten aside slanting off it, one word at a time on your chest.",
    "when": "Gentle advice and how-tos.",
    "look": {
-    "text": "Title: thin white serif, 2 lines, top 12-22%. Aside: white handwritten script, 2 lines, tilted about -10°, hanging off the right of the title.",
-    "captions": "One word at a time, lowercase, white serif, medium (about 5% of frame height), centred at chest height (about 65%), no box.",
-    "motion": "Jump cuts every 3-4 seconds; wide framing (knees up).",
+    "text": "Hook at the top, 15-25% down: 2-line thin white serif title, sentence case, centred, soft shadow. Later a second 2-line serif line in the same spot introduces each example.",
+    "captions": "One word at a time, white serif, medium (about 4% of frame height), centred at about 65% down over your chest, no box, soft shadow. Every word captioned.",
+    "motion": "One seated shot, jump cuts every 2-4 seconds. Overlays pop in top centre: a dark voice-note bar with a waveform, a dark rounded notes card with a numbered list that covers half the frame, and you hold up a real sticky note to camera.",
     "audio": "Your voice."
    },
    "format_fit": "Lo-fi",
@@ -187,9 +187,9 @@
    "one_line": "You mid-routine with a block of gold serif capitals across your chest.",
    "when": "Quiet authority while you do your skincare or coffee.",
    "look": {
-    "text": "Title: serif ALL CAPS, warm gold (#E8C27A), 3 lines, centred at 60-75% down, over your chest; ends with a full stop.",
-    "captions": "No word captions during the hook; after it, small white serif phrases at the same spot.",
-    "motion": "Close framing, one routine, jump cuts every 3-5 seconds.",
+    "text": "Hook LOW, 60-75% down over your chest: 3 lines of serif ALL CAPS, warm gold (#E8C27A), centred, ending with a full stop. Each point later appears in the same low spot as one gold serif caps line ('2. ...') with a tiny handwritten cream line under it.",
+    "captions": "One word at a time, lowercase, small handwritten-style font, cream-white (about 3% of frame height), at about 50% down to the right of your face, no box.",
+    "motion": "One close seated shot, handheld feel, jump cuts every 2-4 seconds; no cutaways.",
     "audio": "Your voice."
    },
    "format_fit": "Lo-fi",
@@ -207,9 +207,9 @@
    "one_line": "Three photos across the top, you at a podcast mic, a 2-line serif line in the middle.",
    "when": "Big ideas about status, fame, taste, identity.",
    "look": {
-    "text": "Top 14-30%: three photos side by side, edge to edge with thin gaps, same height. A small signature-script logo top right.",
-    "captions": "A 2-line white serif sentence centred mid-frame (about 60%), sentence case; under it a smaller white serif phrase that changes every few words. No box.",
-    "motion": "Strip stays the whole time; two framings, cuts every 3-4 seconds.",
+    "text": "Hook at the TOP: three photos side by side across the top 15-30%, edge to edge with thin gaps, same height, plus a small script signature logo top right (and a small script logo bottom left). A 2-line white serif statement sits at about 60%, centred, over your chest.",
+    "captions": "Small white serif phrases of 3-5 words, sentence case (about 2.5% of frame height), centred at about 70% down, under the statement, no box. After the hook the photos and statement go; only the phrase captions stay.",
+    "motion": "Podcast set: you at a desk mic, steady medium shot, cut every 3-5 seconds. A white screenshot card (a profile header) pops in top centre when you mention it. The logos stay all the way through.",
     "audio": "Your voice into a podcast mic."
    },
    "format_fit": "Hi-fi",
@@ -227,9 +227,9 @@
    "one_line": "Bold white title on top and tilted phone screenshots with stickers popping in around you.",
    "when": "Showing a tool's results, 'this changed how I work'.",
    "look": {
-    "text": "Title: bold rounded white sans, 2 lines, top 8-20%, soft shadow.",
-    "captions": "None in the hook; then small white bold sans phrases lower third.",
-    "motion": "Three phone screenshots with white borders, each tilted 5-10°, pop in left, right, left around you, each with a small coloured sticker.",
+    "text": "Hook at the top, 10-25% down: a 2-line bold rounded sans title, white, soft shadow, typed on word by word; the first frame is a tight close-up, then it cuts wide. Phone screenshots of example reels sit tilted left and right of you during the hook.",
+    "captions": "Short phrases of 2-4 words, lowercase, bold white rounded sans (about 3.5% of frame height), centred at about 70% down, soft shadow, no box. A teaser phrase can sit higher at about 25%.",
+    "motion": "Opens close, then wide. Overlays pop in over the top half: a white chat box with a typed prompt and a small mascot icon, then wide desktop app screenshots (a board of tiles, a review panel). Cuts every 2-3 seconds.",
     "audio": "Your voice; whoosh per card."
    },
    "format_fit": "Showcase",
@@ -247,9 +247,9 @@
    "one_line": "A photo card of an expert in the corner and a huge serif statement across the bottom.",
    "when": "Reacting to a well-known person's idea.",
    "look": {
-    "text": "Card: photo with white border and name label, upper-left, slightly tilted. Statement: white serif ALL CAPS, mixed sizes ('THE REASON' small, key words huge), 3-4 lines across the bottom half.",
-    "captions": "The statement is the hook caption; after it, white serif phrases centred lower third.",
-    "motion": "Card holds for the hook; podcast-mic framing; cuts every 3-4 seconds.",
+    "text": "Hook: an expert photo card, white border with a name label, tilted, upper left (20-45% down). The statement builds word by word in white serif ALL CAPS at 50-75% down with mixed sizes: a small spaced line first, then the key words huge, over your chest.",
+    "captions": "After the hook: 1-2 words at a time, white serif, large (about 5% of frame height), centred at about 75-80% down, no box, soft shadow.",
+    "motion": "Podcast set, one steady medium shot, jump cuts every 2-4 seconds. The card and statement clear after the hook.",
     "audio": "Your voice into a podcast mic."
    },
    "format_fit": "Hi-fi",
@@ -267,9 +267,9 @@
    "one_line": "You in the middle with four phone screenshots of reels in the corners.",
    "when": "Showing examples: four reels, four posts.",
    "look": {
-    "text": "Four phone screenshots, one per corner, white rounded border, about 30% of frame width each.",
-    "captions": "One or two words at a time, lowercase, white serif, large (about 6% of frame height), centred mid-frame, no box.",
-    "motion": "Screenshots appear one by one, then stay; jump cuts.",
+    "text": "Hook: four phone screenshots of example reels, one per corner, about 25% of frame width each, white rounded borders, popped in one by one around you. A big white serif line sits across the middle (45-55%) as the hook text.",
+    "captions": "One or two words at a time, white serif, large (about 5% of frame height), centred at about 70% down, sentence case with punctuation, no box, soft shadow.",
+    "motion": "Seated sofa shot, jump cuts every 2-4 seconds. Later, a single white-framed photo card with a name label pops top right when you mention a person.",
     "audio": "Your voice, handheld mic."
    },
    "format_fit": "Showcase",
@@ -287,9 +287,9 @@
    "one_line": "A lowercase pale-yellow rounded title with an emoji and a tiny white subtitle.",
    "when": "Myth-busting: 'why your X flops'.",
    "look": {
-    "text": "Title: bold rounded sans, lowercase, pale yellow (#F3E3A0), 2 lines, top 20-35%, ending in an emoji. Subtitle: tiny white sans, lowercase.",
-    "captions": "One word at a time, white bold sans, about 5% of frame height, lower third, no box.",
-    "motion": "Jump cuts every 2-3 seconds; desk framing.",
+    "text": "Hook at the top, 20-30% down: 2-line bold rounded sans, lowercase, pale yellow (#E9D38A), typed on, ending with an eyes emoji; a tiny white subtitle under it. Points later appear top right as a big yellow number plus a small white label, with white pill tags under it listing the tips.",
+    "captions": "Short phrases of 2-3 words, lowercase, bold white sans with the key word in pale yellow (#E9D38A), small (about 2% of frame height), centred at about 65% down over your chest, no box.",
+    "motion": "Seated desk shot with a mic, handheld feel, cut every 2-4 seconds. A small white stats card pops over your hand once.",
     "audio": "Your voice, handheld mic."
    },
    "format_fit": "Lo-fi",
@@ -307,9 +307,9 @@
    "one_line": "A pale-yellow quote as the title, a blue highlight bar under it, bold white words on your chest.",
    "when": "Answering a complaint your audience says out loud.",
    "look": {
-    "text": "Title: the complaint in quotation marks, bold rounded sans, pale yellow, 3 lines, top 8-30%. Under it: white text on a blue Instagram-style highlight bar (#5B7CF7).",
-    "captions": "One word at a time, lowercase, white bold rounded sans, about 5% of frame height, centred at chest (about 65%), no box.",
-    "motion": "Jump cuts every 2-3 seconds.",
+    "text": "Hook at the top, 10-25% down: the complaint in quotes, 3 lines, bold rounded sans, pale yellow, left of centre. Under it a white line gets SELECTED like in an editor: blue selection handles, a mouse cursor, then a blue highlight bar (#5B7CF7). Each point later types on top left in white bold sans ('3. ...') with a blinking cursor.",
+    "captions": "One word at a time, lowercase, bold white rounded sans (about 3.5% of frame height), centred at about 65% down, no box, soft shadow.",
+    "motion": "One steady seated shot to camera, jump cuts every 2-4 seconds; no cutaways.",
     "audio": "Your voice, clip-on mic."
    },
    "format_fit": "Lo-fi",
@@ -327,9 +327,9 @@
    "one_line": "Three small photos at the top left, a white box headline mid-frame, you at a mic with a mug.",
    "when": "Lists of habits, rules, 'disgustingly elevated'.",
    "look": {
-    "text": "Top 8-18%: three small photos in a row, left-aligned. Mid-frame (about 60%): a white rounded box with black serif headline, 2 lines.",
-    "captions": "Small white serif phrase directly under the box, changing every 2-3 words, no box.",
-    "motion": "Two framings; strip and box hold through the hook.",
+    "text": "Hook at the TOP: three small photos in a row, left-aligned, in the top 10-20%. A white rounded box with a black serif headline, 2 lines, sits mid-frame at about 55-60%. Each point later shows as a big thin white serif number with a 2-line white serif label beside it, top centre.",
+    "captions": "Small white sans phrases of 2-4 words, lowercase (about 2% of frame height), centred at about 70% down, no box.",
+    "motion": "Podcast set with a desk mic, opens slightly soft then sharp, steady medium shot, jump cuts every 3-5 seconds.",
     "audio": "Your voice into a podcast mic."
    },
    "format_fit": "Hi-fi",
@@ -347,9 +347,9 @@
    "one_line": "Three photos at the top while you do your skincare close to camera.",
    "when": "'The woman who does X does this' habit lists.",
    "look": {
-    "text": "Top 4-18%: three photos in a row, centred, small gaps.",
-    "captions": "Phrases of 4-6 words on 2 lines, lowercase, white bold sans with a thin dark outline, centred at 70%; each phrase replaces the last.",
-    "motion": "Close selfie framing, one continuous routine, jump cuts every 2-3 seconds.",
+    "text": "Hook at the TOP: three photos in a row, centred, small gaps, in the top 5-20%. A 2-line bold white sans statement, lowercase, thin dark outline, sits at about 65% over your chest.",
+    "captions": "Short phrases of 2-4 words, lowercase, white regular sans (about 2.5% of frame height), centred at about 70-75% down, no box, light shadow.",
+    "motion": "Skincare get-ready-with-me, close handheld selfie, cut every 2-4 seconds. The photos and statement clear after the hook.",
     "audio": "Your voice."
    },
    "format_fit": "Lo-fi",
@@ -367,9 +367,9 @@
    "one_line": "A huge money number on top while you do your makeup and talk.",
    "when": "Result stories: '$X in one day after...'.",
    "look": {
-    "text": "Hook: white bold sans number (about 9% of frame height), under it a thin white sans line ('in one day'), under that a tiny subtitle; top 8-28%.",
-    "captions": "One word at a time, white sans regular weight, about 4% of frame height, centred mid-frame (about 55%), no box.",
-    "motion": "One continuous routine; jump cuts every 2-4 seconds.",
+    "text": "Hook at the top, 15-30% down: a big white bold sans number line, then a thin white sans line under it, then a tiny subtitle that types on. The first frame is a full-body shot walking in, then it cuts to a close selfie.",
+    "captions": "One word at a time, white sans, regular weight (about 3% of frame height), placed above your head at about 20% down for most of the reel (low at 75% only during the hook), no box.",
+    "motion": "Opens wide, then a close selfie for the rest, jump cuts every 2-4 seconds.",
     "audio": "Your voice."
    },
    "format_fit": "Lo-fi",
@@ -387,9 +387,9 @@
    "one_line": "A pale-blue boxed serif title, post-insight cards floating around you, white box captions.",
    "when": "Honest reviews and results of a challenge or programme.",
    "look": {
-    "text": "Title: black condensed serif in a pale-blue box (#DCE9F7), 2 lines, top 8-18%.",
-    "captions": "Phrases of 3-5 words, black serif in a white box, lower third (about 75%).",
-    "motion": "Three small white post-insight cards (likes, comments, shares) pop in around your face.",
+    "text": "Hook at the top, 10-18% down, and it STAYS all the way through: black condensed serif, 2 lines, in a pale-blue box (#DCE9F7).",
+    "captions": "Phrases of 3-5 words in a white rectangular box, black condensed serif, about 3% of frame height, at about 72% down. Words appear one by one inside the box: spoken words black, upcoming words light grey.",
+    "motion": "Handheld walking-and-talking shot, cuts every 2-4 seconds. A dark app checklist panel slides in at the right when you show progress.",
     "audio": "Your voice; soft pops."
    },
    "format_fit": "Showcase",
@@ -407,9 +407,9 @@
    "one_line": "A raw story to camera with an old clip of you playing in a small window.",
    "when": "Your story, a turning point, 'send this to someone who needs it'.",
    "look": {
-    "text": "Title: white sans plus one word in cream script ('send this to a dreamer'); under it a white handwritten line; a white handwritten note ('wait for the ending') tilted on the left.",
-    "captions": "One word at a time, tiny white sans inside or beside the picture-in-picture window.",
-    "motion": "One take; a rounded picture-in-picture of an old clip sits bottom-left the whole time.",
+    "text": "Hook at the top, 10-20% down: white sans line typed on, with the last word in cream script, then a small white handwritten line under it. A picture-in-picture window of an older clip of you sits bottom left (45-90% down), rounded corners.",
+    "captions": "One word at a time, tiny white sans inside the picture-in-picture during the hook. Later full-frame: a short phrase in white handwritten font, spaced letters (about 2.5% of frame height), at about 45% down, with one key word in yellow (#F2D16B).",
+    "motion": "Opens with you watching your old video on your phone (picture-in-picture), then cuts to you to camera on the sofa, full frame. Cuts every 3-4 seconds.",
     "audio": "Your voice, no music or very low."
    },
    "format_fit": "Lo-fi",
@@ -427,9 +427,9 @@
    "one_line": "You on camera, not talking, while a long two-column list of signs fills the screen.",
    "when": "Signs-of lists and self-check hooks that get saved.",
    "look": {
-    "text": "Top: condensed bold white ALL CAPS, small line ('SUPER CLEAR SIGNS OF') then a huge line ('HIGH CORTISOL'). Below: two columns of bullets, small bold white sans, 10-12 lines each. Bottom right: a small black box with a white comment CTA.",
-    "captions": "No captions; the words on screen are the only text.",
-    "motion": "One 6-12s clip, no cuts; list on screen from the first frame so people pause.",
+    "text": "Hook at the top, the whole reel: a small condensed bold white ALL CAPS line at 15%, then a huge condensed bold white ALL CAPS line at 25%. Under it, two columns of bullet lines in small bold white sans, about 20 lines in all, from 35% to 80%. A small black box with white text (a comment-for CTA) sits bottom left in the first seconds.",
+    "captions": "No captions. The list is the only text and does not change.",
+    "motion": "One continuous dim, soft-focus clip of you (lying down, scrolling) with the list over it the whole time; no cuts.",
     "audio": "A song you add in Instagram; full explanation in the caption."
    },
    "format_fit": "B-roll reel (social)",
@@ -447,9 +447,9 @@
    "one_line": "A workout clip with a centred lowercase list of what you did and the result.",
    "when": "'What actually helped' protocols.",
    "look": {
-    "text": "Top line one word, bigger ('unfortunately'); then 9-11 centred lines, lowercase, white rounded sans with a thin black outline; a last line with the result.",
-    "captions": "No captions; the words on screen are the only text.",
-    "motion": "One clip, no cuts.",
+    "text": "Whole reel, one screen: a top word bigger in white sans with a thin black outline at about 20%, then 11 centred lines, lowercase, white sans with a thin black outline, from 27% to 60%, then a 2-line result at about 65%.",
+    "captions": "No captions. The list is the only text and does not change.",
+    "motion": "One continuous clip shot from above of you doing a simple exercise on a mat; no cuts.",
     "audio": "A song you add in Instagram."
    },
    "format_fit": "B-roll reel (social)",
@@ -464,12 +464,12 @@
    "id": "mood-montage",
    "name": "Mood Montage",
    "shelf": "B-roll",
-   "one_line": "Quick night-time clips with no text at all.",
+   "one_line": "A fast montage of real-life clips with a 5-line quote that stays centred the whole time.",
    "when": "Brand feel, a teaser, a post where the caption does the talking.",
    "look": {
-    "text": "None.",
-    "captions": "No captions; the words on screen are the only text.",
-    "motion": "6-12 clips cut to the beat, night light, handheld.",
+    "text": "One 5-line quote, centred at 50-65% down, bold white sans, small (about 2.5% of frame height), sentence case with quotes, thin dark shadow, no box. It stays the whole reel.",
+    "captions": "No captions. The quote is the only text.",
+    "motion": "A montage of short clips, 1-2 seconds each, cut to the music: couple moments, travel, kitchen, outdoors. No voice.",
     "audio": "A song you add in Instagram."
    },
    "format_fit": "B-roll reel (social)",
@@ -487,9 +487,9 @@
    "one_line": "A travel or work-from-anywhere clip with a stacked list of the life you built.",
    "when": "Dream-life lists, 'what I have now'.",
    "look": {
-    "text": "7-9 lines, bold white sans, lowercase, centred, stacked tight in the top 30-60%, no box, light shadow.",
-    "captions": "No captions; the words on screen are the only text.",
-    "motion": "One or two clips, no cuts or very few.",
+    "text": "9 lines, lowercase, bold white sans, centred, stacked tight from 30% to 60% down, no box, light shadow. It stays the whole reel.",
+    "captions": "No captions; the list is the only text.",
+    "motion": "One continuous lifestyle clip (you working on a laptop in a beautiful place); no cuts.",
     "audio": "A song you add in Instagram."
    },
    "format_fit": "B-roll reel (social)",
@@ -507,9 +507,9 @@
    "one_line": "A calm vlog of your day, with a thin serif title in the middle of the first shot.",
    "when": "Routines, working-mom days, behind the scenes.",
    "look": {
-    "text": "Title: thin white serif lowercase ('day in the life'), with a smaller serif line under it, centred at about 55%.",
-    "captions": "Your voiceover gets small white sans captions, lower third, phrase by phrase.",
-    "motion": "6-15 clips morning to night, 1-3 seconds each.",
+    "text": "Hook at about 45% down: a 'day in the life' title in white thin serif, lowercase, centred, with a smaller serif line under it, typed on. Only on the opening clip.",
+    "captions": "None after the title: the clips carry it, with music or voiceover.",
+    "motion": "A day told in short clips of 2-3 seconds each, in order: you at your desk, typing close-ups, a hello at the door, a wide room shot.",
     "audio": "Your voice note, soft music low."
    },
    "format_fit": "B-roll reel voiceover",
@@ -527,9 +527,9 @@
    "one_line": "A mirror selfie opener with a time range and a gold serif title.",
    "when": "Realistic day-in-the-life with times on screen.",
    "look": {
-    "text": "Small time range on top ('6:45-9:30'), gold serif title in Title Case ('Realistic Day In My Life'), tiny gold sans subtitle; all centred at about 45%.",
-    "captions": "Time range updates per clip; voiceover captions small gold sans, lower third.",
-    "motion": "Mirror shot first, then 6-12 clips.",
+    "text": "Hook centred at about 45% down: a small time range on top, a gold serif title in Title Case, and a tiny gold sans subtitle. Each later clip gets a small gold sans time label (e.g. a time plus what you are doing) in the same centre spot.",
+    "captions": "Small gold sans time labels, centred at about 45% down, changing with each clip; no other captions.",
+    "motion": "Point-of-view day in the life, clips of 2-3 seconds in time order: walking the dog, cooking, desk, gym, a snack held to camera.",
     "audio": "Your voice note, soft music."
    },
    "format_fit": "B-roll reel voiceover",
@@ -547,9 +547,9 @@
    "one_line": "A vlog that opens on a huge stacked pastel title with you stretching beside it.",
    "when": "A weekly series opener people recognise at a glance.",
    "look": {
-    "text": "DAY / IN / THE / LIFE in pale pink condensed sans caps, one word per line, filling the left two-thirds; tiny script ('as a freelancer') under it.",
-    "captions": "Small white sans phrases lower third after the opener.",
-    "motion": "Big title for 2 seconds, then quick clips.",
+    "text": "Hook on the left two thirds, 25-60% down: DAY / IN / THE / LIFE in pale pink condensed sans caps, one word per line, with a tiny script line under it (who it is for).",
+    "captions": "Small white sans voiceover captions, 2 lines, centred at about 70% down, sentence case, no box.",
+    "motion": "Wide apartment clips, then close-ups (a desk flat-lay, legs walking), cut every 2-3 seconds to the voiceover.",
     "audio": "Your voice or a song."
    },
    "format_fit": "B-roll reel voiceover",
@@ -567,9 +567,9 @@
    "one_line": "Home moments with a big serif title and a script line tucked inside it.",
    "when": "Family and home stories that lead to a lesson.",
    "look": {
-    "text": "Title: large white serif, lowercase, 3 lines, left-aligned at 40-60%, with a tiny script line squeezed between lines; tiny white sans subtitle under it.",
-    "captions": "Your voice gets small white sans phrases, lower third.",
-    "motion": "Slow clips of 2-4 seconds.",
+    "text": "Hook at 35-60% down, left-aligned: a 3-line large white serif title, lowercase, with a tiny white sans line squeezed between the lines; a small white handwritten subtitle under it.",
+    "captions": "Small white serif phrases of 2-4 words, lowercase (about 2% of frame height), centred at about 45% down, no box.",
+    "motion": "Family morning clips of 2-4 seconds: product close-ups, coffee machine, kitchen, dishwasher, table; you are rarely on camera. Voiceover runs over it.",
     "audio": "Your voice telling the story, quiet music."
    },
    "format_fit": "B-roll reel voiceover",

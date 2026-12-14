@@ -61,6 +61,8 @@ def main():
             i = insp.get(m.group(1)) if m else None
             if i and os.path.exists(os.path.join(HERE, i["img"])):
                 e["img"], e["handle"] = i["img"], i["handle"]
+                e["frames"] = [f"img/inspo/frames/{m.group(1)}-{k}.jpg" for k in range(1, 7)
+                               if os.path.exists(os.path.join(HERE, f"img/inspo/frames/{m.group(1)}-{k}.jpg"))]
     rp = os.path.join(HERE, "real.json")
     real = json.load(open(rp)) if os.path.exists(rp) else {}
     for s in st:

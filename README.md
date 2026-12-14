@@ -57,5 +57,5 @@ Everything you make, and your style, lives in `~/fempreneur-reels/`. Updates nev
 
 ## License
 
-Copyright (c) 2026 fempreneurcoach. All rights reserved: see `LICENSE`. Third-party components and their
+Copyright (c) 2026 thefempreneurcoach. All rights reserved: see `LICENSE`. Third-party components and their
 licenses: `THIRD-PARTY-NOTICES.md`.

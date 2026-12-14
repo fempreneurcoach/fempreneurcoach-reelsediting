@@ -7,7 +7,7 @@ description: Fempreneur Reels. Turns footage into a finished vertical video (Ree
 
 Raw take in, finished vertical video out, in two steps: a storyboard the creator comments on, then the render.
 The look belongs to the creator (their style pack); this kit is the structure: how the edit cuts, where type goes,
-how cards are built, how sound sits under the voice. Fempreneur Reels by fempreneurcoach; third-party components
+how cards are built, how sound sits under the voice. Fempreneur Reels by thefempreneurcoach; third-party components
 are listed in the repository's `THIRD-PARTY-NOTICES.md`.
 
 ## Paths

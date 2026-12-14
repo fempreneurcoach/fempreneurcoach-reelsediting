@@ -1,6 +1,6 @@
 # Third-party notices
 
-Fempreneur Reels is copyright (c) 2026 fempreneurcoach (see `LICENSE`). These components inside it keep their own
+Fempreneur Reels is copyright (c) 2026 thefempreneurcoach (see `LICENSE`). These components inside it keep their own
 licenses:
 
 ## Reel Kit

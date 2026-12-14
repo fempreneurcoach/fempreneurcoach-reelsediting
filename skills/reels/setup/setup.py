@@ -370,7 +370,7 @@ def main():
         with open(MARKER, "w") as fh:
             fh.write(ver + "\n")
     if ok:
-        print("Fempreneur Reels by fempreneurcoach.", flush=True)
+        print("Fempreneur Reels by thefempreneurcoach.", flush=True)
     print("READY" if ok else "NOT READY: apply the fixes above, then run setup again", flush=True)
     sys.exit(0 if ok else 1)
 

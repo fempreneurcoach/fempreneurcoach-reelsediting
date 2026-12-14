@@ -1,11 +1,14 @@
 # Changelog
 
+## 1.0.1
+- Copyright holder is thefempreneurcoach.
+
 ## 1.0.0
 - Design comes first: no reel is edited until the style board is approved. The board now has a notes box per section, an approve tick and "Copy notes for Claude".
 - After approval, the first reel is designed (format, then a named style) before the clip comes in.
 - B-roll ad order: hook with callout and before/after, credentials, symptoms, two bridges, client wins, CTA. Checks enforce it.
 - On-screen hook rule (HOOKS.md) and Instagram safe zones (SAFE.md) for every format.
-- Fempreneur Reels is copyright fempreneurcoach, all rights reserved (LICENSE).
+- Fempreneur Reels is copyright thefempreneurcoach, all rights reserved (LICENSE).
 
 ## 0.1.0
 - First release of Fempreneur Reels.
